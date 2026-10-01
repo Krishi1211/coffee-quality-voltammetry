@@ -1,0 +1,527 @@
+sample_id,grader,name,grind_roast,aroma,bouquet,aftertaste,acidity,sweetness,bitterness,body,acidity_int,sweetness_int,bitterness_int
+1,Леонова Т.,Tasty coffee-Бразилия Эдуардо Косте,"Filter roast, fine grind",8.0,7.0,7.0,7.25,7.25,7.0,7.0,middle,middle,low
+2,Леонова Т.,Tasty coffee -Эфиопия Гуджи,"Espresso roast, fine grind",7.25,7.75,6.25,6.75,6.0,6.75,6.0,below middle,low,above middle
+3,Леонова Т.,Tasty coffee- Смесь Натти,"Milk drinks roast, fine grind",8.25,8.25,7.0,7.75,7.75,7.75,8.0,below middle,middle,low
+4,Леонова Т.,Tasty coffee- смесь Фрутти,"Espresso roast, fine grind",6.0,6.0,6.0,7.0,6.0,6.0,6.25,high,low,middle
+5,Леонова Т.,Tasty coffee- Эфиопия Иргачефф Нат,"Espresso roast, fine grind",7.75,7.5,7.5,7.0,7.5,6.0,7.5,middle,above middle,low
+6,Леонова Т.,Tasty coffee- Колумбия Богота,"Espresso roast, fine grind",6.25,6.25,6.25,6.75,6.0,6.0,6.0,low,below middle,middle
+7,Леонова Т.,Tasty coffee- Эфиопия Оромия,"Espresso roast, fine grind",7.75,8.0,7.0,7.5,7.5,7.0,7.0,middle,middle,low
+8,Леонова Т.,Tasty coffee- Колумбия Буэнависта,"Filter roast, fine grind",8.5,8.25,8.0,7.75,7.5,7.0,8.0,above middle,middle,low
+9,Леонова Т.,Tasty coffee-Китай Симао,"Espresso roast, fine grind",6.0,6.25,7.25,6.75,6.75,6.0,7.75,middle,middle,low
+10,Леонова Т.,Tasty coffee- Бразилия Серрадо,"Espresso roast, fine grind",6.0,6.0,6.0,6.0,6.0,6.0,6.0,below middle,middle,middle
+11,Леонова Т.,Tasty coffee-Колумбия Черри Сантуарио,"Filter roast, fine grind",8.75,8.75,8.0,7.75,7.75,7.0,8.25,below middle,middle,low
+12,Леонова Т.,Tasty coffee- Фанки,"Espresso roast, medium grind",7.25,7.25,6.0,6.0,6.5,6.0,6.75,low,above middle,middle
+13,Леонова Т.,Tasty coffee- Коста- Рика Сан Хосе,"Espresso roast, fine grind",6.0,7.25,6.75,7.25,7.5,7.0,7.25,low,below middle,middle
+15,Леонова Т.,Tasty coffee- Бразилия Лагонья,"Filter roast, fine grind",8.75,8.75,8.5,8.75,8.0,8.0,8.0,high,middle,low
+16,Леонова Т.,Tasty coffee- Флорал,"Espresso roast, fine grind",7.75,8.0,7.25,7.25,7.75,7.0,8.0,below middle,middle,middle
+17,Леонова Т.,Tasty coffee- Колумбия лайм сантуарио,"Filter roast, fine grind",8.5,8.5,8.0,8.0,8.0,7.0,8.0,above middle,middle,low
+18,Леонова Т.,Tasty coffee- Боливия Маньяна,"Espresso roast, fine grind",7.75,6.25,6.0,6.0,6.25,7.25,8.0,low,middle,low
+19,Леонова Т.,Tasty coffee-Боливия Каранави,"Filter roast, fine grind",8.25,8.0,8.0,7.25,8.0,7.25,8.0,middle,middle,low
+20,Леонова Т.,Tasty coffee- Берри,"Milk drinks roast, fine grind",8.0,7.25,6.0,6.0,6.0,6.0,6.0,low,middle,below middle
+21,Леонова Т.,Tasty coffee- Колумбия Ла Эксперанза Рохо,"Filter roast, fine grind",8.75,8.75,8.0,8.0,8.0,7.0,8.0,middle,middle,low
+22,Леонова Т.,Tasty coffee- Колумбия Эль Параисо,"Filter roast, fine grind",8.25,8.0,7.5,8.5,7.0,7.0,8.25,high,middle,low
+23,Леонова Т.,Tasty coffee-Кэнди,"Milk drinks roast, fine grind",8.0,8.25,8.25,7.75,7.0,7.0,7.75,below middle,middle,middle
+24,Леонова Т.,Академия Кофе- Кения Риасаками,,8.5,8.25,8.0,7.25,8.0,7.25,8.0,low,above middle,low
+26,Леонова Т.,Академия Кофе-Колумбия Дулима декаф,,7.25,7.75,7.25,7.0,7.25,6.25,7.5,high,middle,low
+27,Леонова Т.,Академия Кофе- Эфиопия Хало Хартуме,,8.25,8.75,8.0,8.0,8.0,8.0,8.0,middle,high,low
+28,Леонова Т.,Академия Кофе- Руанда Гисанга,,7.0,8.0,8.0,7.25,7.25,8.0,7.0,low,middle,low
+29,Леонова Т.,Академия Кофе- Колумбия Перес,,8.5,9.0,8.75,8.75,8.25,7.75,8.5,high,middle,middle
+30,Леонова Т.,Coffemania.ru-Эспрессо,Medium roast,7.75,7.0,6.5,7.0,7.25,7.75,7.0,below middle,middle,middle
+38,Леонова Т.,Welder Catherine-Коста -Рика Ла Лупа,Filter roast,8.5,8.5,8.5,8.75,8.0,8.0,8.5,high,middle,low
+39,Леонова Т.,Welder Catherine- Коста- Рика Хуанра Монтеро,Filter roast,8.75,8.0,7.75,8.0,7.75,7.5,7.75,middle,middle,low
+40,Леонова Т.,Welder Catherine-Бразилия Ягуара Пиберри под молочко,Milk drinks roast,7.5,7.0,6.5,7.0,7.0,7.0,7.0,low,low,high
+41,Леонова Т.,Welder Catherine-Индонезия Ява мытая,Filter roast,7.5,7.75,7.5,8.0,7.5,8.0,7.75,middle,above middle,low
+42,Леонова Т.,Welder Catherine-Кения Тиририка Ндунду АА,Filter roast,7.25,7.5,7.75,8.0,7.75,8.0,8.0,middle,middle,low
+43,Леонова Т.,Welder Catherine-Гватемала Пабло Годинес,Filter roast,7.75,7.5,7.75,8.0,7.5,8.0,8.0,middle,above middle,low
+44,Леонова Т.,"Rockets coffee- Brazil, Uganda Robusta","Espresso roast, fine grind",6.25,6.5,6.0,6.0,6.0,6.0,6.0,low,low,high
+45,Леонова Т.,Rockets coffee-Bolivia Java Los Rodrigiez,"Filter roast, fine grind",7.5,7.5,8.0,7.5,7.75,8.0,8.0,above middle,above middle,low
+46,Леонова Т.,"Rockets coffee- Peru, Brazil, Uganda Robusta","Espresso roast, fine grind",6.25,6.5,6.0,6.0,6.0,6.0,6.0,low,low,high
+47,Леонова Т.,Rockets coffee- Kenya Chorongi AA,"Filter roast, fine grind",8.0,7.75,7.0,7.5,7.0,7.0,8.0,middle,middle,low
+48,Леонова Т.,Welder Catherine- Эфиопия Сакача,Filter roast,8.75,8.75,8.5,8.75,8.0,8.0,8.5,above middle,above middle,middle
+49,Леонова Т.,Welder Catherine- Перу Керомарка,Filter roast,8.25,8.0,7.75,7.5,7.0,8.0,8.0,middle,middle,low
+50,Леонова Т.,Welder Catherine- Бразилия Ягуара Пиберри,Espresso roast,8.0,8.0,8.0,7.75,8.0,7.0,8.0,middle,middle,middle
+51,Леонова Т.,Coffemania.ru-Эфиопия Раро,Medium roast,8.25,8.25,8.0,8.25,7.5,8.0,8.0,middle,middle,middle
+52,Леонова Т.,Coffemania.ru- Боливия Трапиче,Medium roast,7.5,7.0,6.0,6.75,6.5,7.0,7.25,low,low,middle
+53,Леонова Т.,Rockets coffee- Colombia El indio,"Filter roast, fine grind",8.0,8.5,8.0,7.75,8.0,7.75,8.0,middle,middle,above middle
+54,Леонова Т.,Rockets coffee- Ethiopia Arbegona,"Filter / Espresso roast, fine grind",7.75,7.75,8.0,7.5,8.0,8.0,8.0,middle,above middle,low
+55,Леонова Т.,Rockets coffee- Dekaf,"Filter roast, fine grind",8.0,7.0,7.0,7.5,8.0,7.75,8.0,below middle,high,low
+56,Леонова Т.,Rockets coffee- Rwanda Muteteli,"Filter roast, fine grind",8.0,8.0,7.75,8.0,7.75,8.0,8.0,high,above middle,low
+57,Леонова Т.,"Rockets coffee- Эфиопия, колумбия","Espresso roast, fine grind",8.0,7.5,7.5,8.0,7.75,8.0,8.0,below middle,above middle,low
+58,Леонова Т.,Rockets coffee-Burundi Butegana,"Filter roast, fine grind",7.25,7.5,7.5,7.75,7.5,7.0,7.25,below middle,above middle,low
+59,Леонова Т.,Rockets coffee-Honduras Joel Vasguez,"Filter roast, fine grind",7.75,7.25,7.5,7.0,6.5,6.5,7.0,below middle,low,above middle
+60,Леонова Т.,Rockets coffee- Ethiopia Arbegona,"Filter roast, fine grind",8.75,9.0,8.5,8.5,8.75,8.0,8.0,above middle,high,middle
+61,Леонова Т.,Welder Catherine- Боливия Капакабана,Filter roast,7.25,8.0,8.0,7.75,8.0,7.0,8.0,above middle,middle,above middle
+62,Леонова Т.,"Rockets coffee-Brazil, Ethiopia","Espresso roast, fine grind",7.5,7.75,7.75,8.0,7.75,7.0,8.0,above middle,middle,low
+63,Леонова Т.,Чёрная дыра – Руанда Гисанга,Anaerobic processing,8.0,8.0,8.0,7.5,7.5,7.5,8.0,middle,middle,low
+64,Леонова Т.,Welder Catherine – Колумбия Vecinos: Рейналдо Лопес,Filter roast,8.75,9.0,8.5,9.0,8.0,8.0,8.5,above middle,middle,middle
+65,Леонова Т.,Welder Catherine – Перу Эстер Фернандес,Filter roast,7.5,8.0,8.0,7.75,7.5,7.75,8.0,above middle,middle,low
+66,Леонова Т.,- Суматра Айван Патра,Filter roast,7.5,7.5,7.0,7.0,7.5,8.0,7.5,below middle,middle,low
+67,Леонова Т.,- Кения Рукира,Filter roast,6.0,7.5,7.5,7.0,7.0,6.0,7.5,below middle,middle,below middle
+68,Леонова Т.,- Колумбия Эль Бомбо,Filter roast,7.75,6.0,7.0,6.5,6.5,6.0,6.0,low,low,high
+69,Леонова Т.,Poetti – DAILY Arabica,Medium roast,6.0,6.0,6.0,6.0,6.5,6.0,7.0,middle,middle,above middle
+70,Леонова Т.,Jardin – Bravo Brazilia,Dark roast,6.0,6.0,6.0,6.0,6.0,6.0,6.5,low,low,high
+71,Леонова Т.,Poetti – DAILY Classic Crema,Medium roast,7.0,6.0,6.0,6.0,6.0,6.0,6.5,low,low,high
+72,Леонова Т.,Poetti - Leggenda,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.5,low,low,high
+73,Леонова Т.,Jardin – Americano Crema,Medium roast,8.0,6.0,6.0,6.0,6.0,6.0,6.5,low,low,high
+74,Леонова Т.,Jardin – Café Eclair,Light roast,7.5,6.0,6.0,6.0,6.0,6.0,6.5,low,low,high
+75,Леонова Т.,Jardin – Dessert Cup,Dark roast,6.5,6.5,6.0,6.0,6.5,6.0,8.0,low,low,high
+76,Леонова Т.,Jardin – Espresso di Milano,Medium roast,6.5,6.0,6.5,6.0,6.5,6.5,7.5,low,low,middle
+77,Леонова Т.,Aroti-Vietnam,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+78,Леонова Т.,Aroti-Excellent,Medium roast,6.5,6.5,6.5,6.0,6.5,7.0,7.5,low,low,middle
+79,Леонова Т.,Cart Noire-Original,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,above middle
+80,Леонова Т.,Cart Noire-Crema Delice,,7.5,6.0,6.0,6.0,6.5,6.0,6.0,low,below middle,above middle
+81,Леонова Т.,Жокей- традиционный,Medium roast,6.0,6.0,6.5,6.0,7.0,7.0,7.0,low,middle,low
+82,Леонова Т.,Жокей-Классический( Арабика),Medium roast,7.0,7.0,6.0,6.0,7.0,7.0,6.0,low,middle,low
+83,Леонова Т.,Lalibela Coffee- Classic,Medium roast,6.0,6.0,6.0,6.0,6.5,7.0,6.5,low,low,low
+84,Леонова Т.,Жокей-Cafee Italiano,Dark roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+85,Леонова Т.,Jardin- Ethiopia Euphoria,Light roast,7.0,7.0,7.0,6.5,6.5,6.5,7.0,below middle,below middle,low
+86,Леонова Т.,MakBush- Fresh Roasted,,6.0,6.0,6.0,6.0,6.5,6.5,6.5,below middle,middle,low
+87,Леонова Т.,Norr - Arabica,,6.5,6.5,6.5,6.0,6.0,6.0,6.5,middle,low,high
+88,Леонова Т.,Elli- Arabica,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+89,Леонова Т.,Zerno Coffee – Arabica gold,,7.0,7.0,7.0,7.5,7.5,7.5,7.5,below middle,middle,low
+90,Леонова Т.,CoffeeOnn - Arabica,Medium roast,6.0,6.0,6.0,6.5,6.5,7.0,7.0,below middle,high,low
+91,Леонова Т.,CoffeeOnn - Arabica,Dark roast,6.0,6.0,6.5,6.0,6.0,6.0,6.0,low,middle,high
+92,Леонова Т.,Lavazza – Espresso italiano,Light roast,6.5,6.5,6.5,6.5,6.5,7.0,6.5,low,middle,low
+94,Леонова Т.,Veronese - Arabica,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,middle,low
+96,Леонова Т.,Lalibela coffee - Espresso,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,low
+101,Леонова Т.,Aroti - Dynamic,Medium roast,6.5,6.5,6.0,6.0,6.0,6.0,6.0,low,below middle,middle
+102,Леонова Т.,Julius Meinl - Jubilaum,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+103,Леонова Т.,Giraffe coffee – Уганда робуста,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,below middle,low,middle
+104,Леонова Т.,Regola Del The P - Grande,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,above middle
+105,Леонова Т.,Jardin – Original ORO,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,above middle
+106,Леонова Т.,Coffee Break - Crema,Espresso roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,below middle,low,above middle
+1,Евдокимов В.,Tasty coffee-Бразилия Эдуардо Косте,"Filter roast, fine grind",7.5,8.0,7.75,7.75,7.5,7.75,7.75,middle,below middle,low
+2,Евдокимов В.,Tasty coffee -Эфиопия Гуджи,"Espresso roast, fine grind",8.5,7.5,7.0,7.0,7.0,7.0,7.0,low,low,high
+3,Евдокимов В.,Tasty coffee- Смесь Натти,"Milk drinks roast, fine grind",7.0,7.0,7.0,7.0,7.0,7.0,6.75,low,low,middle
+4,Евдокимов В.,Tasty coffee- смесь Фрутти,"Espresso roast, fine grind",7.5,7.0,7.0,6.75,6.75,7.25,7.25,low,below middle,middle
+5,Евдокимов В.,Tasty coffee- Эфиопия Иргачефф Нат,"Espresso roast, fine grind",7.5,7.75,7.25,7.5,7.25,7.25,7.5,below middle,below middle,below middle
+6,Евдокимов В.,Tasty coffee- Колумбия Богота,"Espresso roast, fine grind",7.5,7.75,7.5,7.75,8.0,7.5,7.5,middle,high,middle
+7,Евдокимов В.,Tasty coffee- Эфиопия Оромия,"Espresso roast, fine grind",7.5,7.75,7.5,7.5,7.25,7.25,7.0,below middle,below middle,middle
+8,Евдокимов В.,Tasty coffee- Колумбия Буэнависта,"Filter roast, fine grind",7.0,8.0,7.75,7.75,7.75,8.0,8.0,middle,middle,low
+9,Евдокимов В.,Tasty coffee-Китай Симао,"Espresso roast, fine grind",7.0,7.25,7.0,7.25,7.0,7.25,7.0,low,low,middle
+10,Евдокимов В.,Tasty coffee- Бразилия Серрадо,"Espresso roast, fine grind",7.75,7.25,7.0,7.0,7.0,7.25,7.25,below middle,middle,middle
+11,Евдокимов В.,Tasty coffee-Колумбия Черри Сантуарио,"Filter roast, fine grind",8.25,8.5,8.25,8.5,8.25,7.75,8.25,above middle,middle,below middle
+12,Евдокимов В.,Tasty coffee- Фанки,"Espresso roast, medium grind",8.0,7.5,7.75,7.5,7.5,7.5,7.75,middle,middle,middle
+13,Евдокимов В.,Tasty coffee- Коста- Рика Сан Хосе,"Espresso roast, fine grind",7.25,7.5,7.25,7.25,7.25,7.25,7.25,low,below middle,above middle
+15,Евдокимов В.,Tasty coffee- Бразилия Лагонья,"Filter roast, fine grind",8.0,8.75,8.5,8.5,8.5,8.5,8.5,high,above middle,low
+16,Евдокимов В.,Tasty coffee- Флорал,"Espresso roast, fine grind",7.25,7.75,7.25,7.25,7.5,7.5,7.25,below middle,middle,middle
+17,Евдокимов В.,Tasty coffee- Колумбия лайм сантуарио,"Filter roast, fine grind",8.25,8.25,8.0,8.0,8.0,8.0,8.0,middle,middle,low
+18,Евдокимов В.,Tasty coffee- Боливия Маньяна,"Espresso roast, fine grind",7.5,7.5,7.5,7.75,7.5,7.5,7.5,middle,middle,below middle
+19,Евдокимов В.,Tasty coffee-Боливия Каранави,"Filter roast, fine grind",7.5,7.5,7.25,7.25,7.5,7.25,7.25,low,middle,low
+20,Евдокимов В.,Tasty coffee- Берри,"Milk drinks roast, fine grind",7.0,7.25,7.0,7.0,7.25,7.25,7.0,low,middle,above middle
+21,Евдокимов В.,Tasty coffee- Колумбия Ла Эксперанза Рохо,"Filter roast, fine grind",7.5,8.0,8.25,8.0,8.0,8.0,8.0,middle,middle,low
+22,Евдокимов В.,Tasty coffee- Колумбия Эль Параисо,"Filter roast, fine grind",8.75,8.75,8.5,8.5,8.5,8.5,8.5,above middle,above middle,low
+23,Евдокимов В.,Tasty coffee-Кэнди,"Milk drinks roast, fine grind",7.25,7.5,7.5,7.25,7.5,7.5,7.25,low,middle,middle
+27,Евдокимов В.,Академия Кофе- Эфиопия Хало Хартуме,,7.75,8.25,7.75,7.75,8.0,8.0,7.75,below middle,middle,low
+29,Евдокимов В.,Академия Кофе- Колумбия Перес,,8.75,8.75,8.5,8.5,8.25,8.25,8.5,above middle,above middle,low
+30,Евдокимов В.,Coffemania.ru-Эспрессо,Medium roast,7.5,7.75,7.5,7.25,7.25,7.0,7.25,below middle,below middle,middle
+31,Евдокимов В.,Coffemania.ru- Перу Ла Чиримойя,Medium roast,8.0,8.25,8.25,8.0,8.0,8.0,7.75,middle,middle,low
+32,Евдокимов В.,Welder Catherine-Бразилия Ягуара из бочки,,7.5,8.5,8.25,8.25,8.0,8.5,8.25,middle,middle,low
+33,Евдокимов В.,Welder Catherine-Эфиопия Лалиса,Espresso roast,8.0,8.0,7.5,7.75,7.5,7.25,7.0,below middle,middle,middle
+34,Евдокимов В.,Welder Catherine-Колумбия Рафаэль айя,Filter roast,8.25,8.5,8.5,8.5,8.5,8.5,8.25,high,above middle,low
+35,Евдокимов В.,Welder Catherine-Кения Рунгето G,Espresso roast,8.25,8.0,7.75,7.75,7.5,8.0,7.75,middle,middle,low
+36,Евдокимов В.,Welder Catherine-Ява золотая,Filter roast,8.5,8.5,8.5,8.75,8.5,8.5,8.5,above middle,middle,below middle
+37,Евдокимов В.,Welder Catherine-Бразилия Бенисио,Filter roast,8.5,8.75,8.5,8.75,8.5,8.0,8.25,high,middle,low
+38,Евдокимов В.,Welder Catherine-Коста -Рика Ла Лупа,Filter roast,8.5,8.5,8.5,8.75,8.5,8.5,8.5,above middle,middle,low
+39,Евдокимов В.,Welder Catherine- Коста- Рика Хуанра Монтеро,Filter roast,8.25,8.75,8.75,8.5,8.25,8.25,8.25,high,middle,low
+40,Евдокимов В.,Welder Catherine-Бразилия Ягуара Пиберри под молочко,Milk drinks roast,8.25,6.75,6.75,6.75,7.0,7.0,6.75,middle,middle,middle
+41,Евдокимов В.,Welder Catherine-Индонезия Ява мытая,Filter roast,7.0,7.5,7.5,7.5,7.25,7.25,7.25,below middle,middle,middle
+42,Евдокимов В.,Welder Catherine-Кения Тиририка Ндунду АА,Filter roast,8.0,8.25,8.0,8.25,8.25,8.0,8.0,middle,middle,low
+43,Евдокимов В.,Welder Catherine-Гватемала Пабло Годинес,Filter roast,7.5,7.75,7.5,7.5,7.5,7.5,7.75,middle,middle,below middle
+44,Евдокимов В.,"Rockets coffee- Brazil, Uganda Robusta","Espresso roast, fine grind",7.5,7.0,7.0,7.0,7.25,6.75,7.0,low,middle,high
+45,Евдокимов В.,Rockets coffee-Bolivia Java Los Rodrigiez,"Filter roast, fine grind",8.0,7.75,7.25,7.25,7.25,7.25,7.0,below middle,below middle,middle
+46,Евдокимов В.,"Rockets coffee- Peru, Brazil, Uganda Robusta","Espresso roast, fine grind",7.5,6.75,6.75,6.75,6.75,6.5,6.5,,below middle,high
+47,Евдокимов В.,Rockets coffee- Kenya Chorongi AA,"Filter roast, fine grind",8.0,8.0,8.0,7.75,8.25,8.0,,middle,high,below middle
+48,Евдокимов В.,Welder Catherine- Эфиопия Сакача,Filter roast,8.25,8.5,8.25,8.0,8.0,8.0,8.25,middle,middle,low
+49,Евдокимов В.,Welder Catherine- Перу Керомарка,Filter roast,8.0,6.75,6.75,7.0,7.0,7.0,7.0,below middle,below middle,below middle
+50,Евдокимов В.,Welder Catherine- Бразилия Ягуара Пиберри,Espresso roast,8.0,7.25,7.0,7.25,7.5,7.25,7.5,below middle,middle,middle
+51,Евдокимов В.,Coffemania.ru-Эфиопия Раро,Medium roast,8.25,8.0,7.75,8.0,8.0,7.75,7.75,middle,middle,low
+52,Евдокимов В.,Coffemania.ru- Боливия Трапиче,Medium roast,8.0,7.5,7.5,7.25,7.5,7.5,7.5,below middle,middle,below middle
+53,Евдокимов В.,Rockets coffee- Colombia El indio,"Filter roast, fine grind",7.5,8.25,8.0,7.75,7.75,7.75,8.0,middle,middle,low
+54,Евдокимов В.,Rockets coffee- Ethiopia Arbegona,"Filter / Espresso roast, fine grind",8.25,7.75,7.5,7.5,7.5,7.5,7.5,below middle,middle,low
+55,Евдокимов В.,Rockets coffee- Dekaf,"Filter roast, fine grind",7.0,7.75,7.75,7.5,7.5,7.5,7.5,middle,middle,low
+56,Евдокимов В.,Rockets coffee- Rwanda Muteteli,"Filter roast, fine grind",8.0,8.0,8.0,7.75,7.75,7.75,8.0,"средняя,",middle,low
+57,Евдокимов В.,"Rockets coffee- Эфиопия, колумбия","Espresso roast, fine grind",7.75,7.5,7.5,7.5,7.5,7.25,7.25,middle,middle,below middle
+58,Евдокимов В.,Rockets coffee-Burundi Butegana,"Filter roast, fine grind",7.5,8.0,7.75,7.75,7.75,7.75,8.0,middle,middle,low
+59,Евдокимов В.,Rockets coffee-Honduras Joel Vasguez,"Filter roast, fine grind",8.0,7.75,7.75,8.0,7.75,7.75,7.75,middle,middle,low
+60,Евдокимов В.,Rockets coffee- Ethiopia Arbegona,"Filter roast, fine grind",8.25,8.25,7.75,7.75,7.75,7.75,7.75,middle,middle,below middle
+61,Евдокимов В.,Welder Catherine- Боливия Капакабана,Filter roast,7.75,8.0,7.75,8.0,7.75,7.75,8.0,middle,middle,low
+62,Евдокимов В.,"Rockets coffee-Brazil, Ethiopia","Espresso roast, fine grind",7.75,7.5,7.5,7.25,7.5,7.5,7.25,below middle,middle,middle
+63,Евдокимов В.,Чёрная дыра – Руанда Гисанга,Anaerobic processing,8.25,8.5,8.25,8.25,8.25,8.25,8.25,middle,below middle,low
+64,Евдокимов В.,Welder Catherine – Колумбия Vecinos: Рейналдо Лопес,Filter roast,8.75,8.5,8.75,8.75,8.5,8.5,8.75,above middle,above middle,low
+65,Евдокимов В.,Welder Catherine – Перу Эстер Фернандес,Filter roast,8.25,8.0,8.0,8.0,7.75,7.75,7.75,middle,middle,low
+66,Евдокимов В.,- Суматра Айван Патра,Filter roast,7.75,7.75,7.75,7.75,7.75,7.5,7.75,middle,middle,below middle
+67,Евдокимов В.,- Кения Рукира,Filter roast,8.25,8.25,8.25,8.5,8.0,8.0,8.0,above middle,middle,low
+68,Евдокимов В.,- Колумбия Эль Бомбо,Filter roast,8.25,8.25,8.0,7.75,7.75,7.75,7.75,middle,middle,below middle
+69,Евдокимов В.,Poetti – DAILY Arabica,Medium roast,8.0,7.75,7.5,7.75,7.5,7.25,7.5,middle,below middle,below middle
+70,Евдокимов В.,Jardin – Bravo Brazilia,Dark roast,7.25,7.25,6.5,7.0,7.25,6.75,6.75,low,middle,middle
+71,Евдокимов В.,Poetti – DAILY Classic Crema,Medium roast,7.75,7.75,7.5,7.5,7.25,7.25,7.25,below middle,below middle,low
+72,Евдокимов В.,Poetti - Leggenda,Medium roast,8.25,7.75,7.5,7.5,7.5,7.5,7.5,below middle,below middle,low
+73,Евдокимов В.,Jardin – Americano Crema,Medium roast,7.75,7.25,7.0,6.75,7.0,7.0,7.0,low,below middle,middle
+74,Евдокимов В.,Jardin – Café Eclair,Light roast,7.75,7.75,7.25,7.25,7.25,7.25,7.0,below middle,below middle,middle
+75,Евдокимов В.,Jardin – Dessert Cup,Dark roast,6.25,6.5,6.5,6.0,6.5,6.25,6.25,low,below middle,above middle
+76,Евдокимов В.,Jardin – Espresso di Milano,Medium roast,7.5,7.0,6.75,6.75,7.0,7.0,7.0,low,below middle,middle
+77,Евдокимов В.,Aroti-Vietnam,Medium roast,6.25,6.25,6.25,6.25,6.25,6.25,6.25,low,below middle,high
+78,Евдокимов В.,Aroti-Excellent,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+79,Евдокимов В.,Cart Noire-Original,,8.0,7.75,7.5,7.5,7.75,7.75,7.5,below middle,middle,low
+80,Евдокимов В.,Cart Noire-Crema Delice,,7.5,7.0,7.0,7.0,7.25,7.25,7.0,low,middle,middle
+81,Евдокимов В.,Жокей- традиционный,Medium roast,6.75,6.25,6.25,6.0,6.25,6.25,6.0,low,below middle,middle
+82,Евдокимов В.,Жокей-Классический( Арабика),Medium roast,7.25,6.5,6.0,6.0,6.25,6.0,6.0,low,below middle,high
+83,Евдокимов В.,Lalibela Coffee- Classic,Medium roast,8.0,6.75,6.75,6.0,6.75,6.75,6.75,low,below middle,middle
+84,Евдокимов В.,Жокей-Cafee Italiano,Dark roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+85,Евдокимов В.,Jardin- Ethiopia Euphoria,Light roast,8.0,7.75,7.25,7.5,7.75,7.25,7.25,middle,middle,middle
+86,Евдокимов В.,MakBush- Fresh Roasted,,8.0,6.75,6.5,6.5,6.25,6.0,6.0,low,low,middle
+87,Евдокимов В.,Norr - Arabica,,7.75,6.25,6.25,6.0,6.5,6.25,6.25,low,middle,middle
+88,Евдокимов В.,Elli- Arabica,Medium roast,7.0,7.0,7.0,6.0,7.25,7.25,6.75,low,middle,middle
+89,Евдокимов В.,Zerno Coffee – Arabica gold,,8.0,7.75,7.75,7.25,7.75,7.25,7.75,below middle,middle,middle
+90,Евдокимов В.,CoffeeOnn - Arabica,Medium roast,6.5,6.5,6.25,6.0,6.25,6.25,6.25,low,high,above middle
+91,Евдокимов В.,CoffeeOnn - Arabica,Dark roast,7.0,7.0,6.5,6.0,6.25,6.5,6.0,low,below middle,above middle
+92,Евдокимов В.,Lavazza – Espresso italiano,Light roast,7.25,7.25,7.25,7.0,7.5,7.25,7.5,low,middle,middle
+94,Евдокимов В.,Veronese - Arabica,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+95,Евдокимов В.,Lalibela coffee - lunch,Medium roast,8.0,7.0,7.0,7.0,6.75,7.0,6.5,low,low,middle
+96,Евдокимов В.,Lalibela coffee - Espresso,Medium roast,7.25,6.5,6.5,6.25,6.5,6.5,6.25,low,below middle,middle
+101,Евдокимов В.,Aroti - Dynamic,Medium roast,6.0,6.5,6.25,6.0,6.25,6.25,6.0,low,low,high
+102,Евдокимов В.,Julius Meinl - Jubilaum,Medium roast,7.25,7.0,7.0,7.0,7.25,7.0,7.0,low,middle,middle
+103,Евдокимов В.,Giraffe coffee – Уганда робуста,Medium roast,7.25,6.75,6.25,6.0,7.0,6.25,6.0,low,below middle,above middle
+104,Евдокимов В.,Regola Del The P - Grande,Medium roast,7.5,6.25,6.0,6.0,6.0,6.0,6.0,low,low,high
+105,Евдокимов В.,Jardin – Original ORO,Medium roast,7.75,7.25,7.0,7.25,7.25,7.25,7.5,below middle,below middle,below middle
+106,Евдокимов В.,Coffee Break - Crema,Espresso roast,6.75,6.75,6.5,6.0,6.75,6.5,6.25,low,below middle,high
+107,Евдокимов В.,Концепция кофе - Brazil Cerrado,,7.75,6.75,6.75,7.0,7.0,6.5,6.0,middle,low,middle
+108,Евдокимов В.,Концепция кофе – Crema Premium,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+109,Евдокимов В.,Концепция кофе – Colombia Subremo Quindio,,7.75,7.0,7.0,7.0,7.0,7.0,7.0,low,below middle,middle
+110,Евдокимов В.,Концепция кофе – Vetnam Lotus Elite,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+111,Евдокимов В.,Концепция кофе – Costa Rica Tarrazu Colibra,,7.75,7.5,7.75,7.25,7.75,7.25,7.5,below middle,middle,middle
+112,Евдокимов В.,Концепция кофе – Ethiopia Sidamo,,8.0,7.75,7.5,7.25,7.25,7.5,7.5,below middle,below middle,below middle
+113,Евдокимов В.,Концепция кофе - Сальвадор,,6.0,6.0,6.25,6.25,6.25,6.0,6.0,low,below middle,high
+114,Евдокимов В.,Концепция кофе - Папуа,,7.75,8.0,7.75,7.75,7.75,7.75,7.75,below middle,middle,below middle
+115,Евдокимов В.,Концепция кофе - Перу,,7.25,7.25,7.75,7.25,8.0,7.75,7.5,below middle,middle,middle
+116,Евдокимов В.,Концепция кофе - Гондурас,,7.25,7.75,7.75,7.5,7.5,7.5,7.25,below middle,middle,middle
+117,Евдокимов В.,Концепция кофе - Кения,,8.25,8.0,7.5,7.75,7.75,7.75,7.5,below middle,middle,low
+118,Евдокимов В.,Концепция кофе - Индонезия,,7.5,8.0,7.75,7.75,8.0,7.75,8.0,middle,middle,below middle
+119,Евдокимов В.,Red Heat roasters – Сальвадор Блоссом,,8.25,8.5,8.25,8.5,8.5,8.5,8.5,middle,middle,low
+120,Евдокимов В.,,,6.25,7.75,7.5,7.75,7.5,7.5,7.5,middle,middle,low
+121,Евдокимов В.,,,6.5,7.0,6.5,6.5,6.5,6.5,7.25,low,below middle,middle
+122,Евдокимов В.,,,7.75,7.25,7.0,7.0,7.25,7.0,6.5,below middle,middle,middle
+123,Евдокимов В.,,,6.75,7.0,6.5,6.5,6.5,6.5,6.25,low,low,middle
+124,Евдокимов В.,,,6.75,7.75,7.5,7.25,7.0,6.75,7.25,below middle,middle,middle
+127,Евдокимов В.,,,7.0,7.75,7.25,7.5,7.5,7.0,7.25,middle,middle,middle
+128,Евдокимов В.,,,7.5,7.5,7.25,7.0,6.5,6.5,6.5,low,middle,middle
+129,Евдокимов В.,,,7.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+130,Евдокимов В.,,,7.5,6.25,6.25,6.25,6.0,6.0,,low,low,high
+131,Евдокимов В.,,,7.0,7.75,7.5,7.25,6.75,6.75,7.25,below middle,below middle,middle
+132,Евдокимов В.,,,7.0,7.0,6.75,7.0,6.75,6.5,6.5,low,below middle,middle
+133,Евдокимов В.,,,6.25,7.0,6.26,6.25,6.75,6.0,6.0,low,middle,above middle
+134,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+135,Евдокимов В.,,,6.75,6.0,6.0,6.0,6.0,6.0,6.0,,low,above middle
+136,Евдокимов В.,,,6.75,6.25,6.25,6.5,6.5,6.5,6.0,low,below middle,middle
+137,Евдокимов В.,,,7.5,7.0,6.75,7.0,6.75,6.75,6.75,below middle,below middle,middle
+138,Евдокимов В.,,,7.5,7.75,7.25,7.0,7.0,6.75,7.25,below middle,middle,middle
+139,Евдокимов В.,,,7.75,7.25,7.0,7.25,7.25,7.0,7.25,middle,middle,middle
+140,Евдокимов В.,,,6.5,6.75,6.5,6.5,6.5,6.5,6.25,low,middle,middle
+141,Евдокимов В.,,,6.0,6.25,6.25,6.0,6.25,6.0,6.0,low,low,high
+142,Евдокимов В.,,,6.0,6.0,6.0,6.25,6.0,6.0,6.0,low,low,high
+143,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+144,Евдокимов В.,,,6.75,7.25,6.75,6.75,6.75,6.5,6.25,below middle,middle,middle
+145,Евдокимов В.,,,6.5,6.5,6.25,6.5,6.25,6.25,6.25,low,low,middle
+146,Евдокимов В.,,,6.0,7.0,6.25,6.5,7.0,6.5,6.25,low,middle,middle
+147,Евдокимов В.,,,6.25,6.25,6.0,6.0,6.0,6.0,6.0,low,low,high
+148,Евдокимов В.,,,6.0,7.5,7.5,6.75,6.25,6.75,7.0,low,low,middle
+149,Евдокимов В.,,,6.25,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+150,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+151,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+152,Евдокимов В.,,,8.75,8.75,8.5,8.75,8.25,8.25,8.25,high,middle,low
+153,Евдокимов В.,,,7.75,7.75,7.75,7.75,7.5,7.5,7.75,middle,middle,low
+162,Евдокимов В.,,,8.5,8.25,7.75,8.0,8.0,8.0,7.75,middle,middle,below middle
+163,Евдокимов В.,,,7.0,8.0,7.75,8.0,7.75,7.75,8.0,middle,middle,middle
+164,Евдокимов В.,,,7.0,7.5,7.25,7.5,7.5,7.25,7.0,middle,middle,below middle
+165,Евдокимов В.,,,7.25,7.75,7.5,7.75,7.75,7.5,7.75,middle,middle,low
+166,Евдокимов В.,,,7.5,8.0,8.0,7.75,7.75,7.75,7.75,middle,middle,low
+167,Евдокимов В.,,,7.0,7.75,7.25,7.25,7.25,7.25,7.0,middle,below middle,low
+169,Евдокимов В.,,,8.5,8.25,8.0,8.0,7.75,7.75,8.0,middle,middle,low
+170,Евдокимов В.,,,7.75,7.75,7.75,7.75,8.0,7.75,7.5,middle,middle,low
+171,Евдокимов В.,,,8.25,8.5,8.25,8.25,8.25,8.0,7.75,above middle,above middle,low
+172,Евдокимов В.,,,7.75,8.0,7.75,8.0,7.75,7.5,7.25,middle,middle,low
+173,Евдокимов В.,,,7.5,7.5,7.25,7.0,7.0,7.0,7.25,low,middle,middle
+174,Евдокимов В.,,,7.0,7.5,7.25,7.25,7.5,7.0,7.5,middle,middle,below middle
+179,Евдокимов В.,,,8.25,8.5,8.0,8.5,8.0,8.0,8.0,above middle,middle,low
+180,Евдокимов В.,,,7.0,7.75,7.25,7.75,7.5,7.25,7.5,middle,middle,low
+181,Евдокимов В.,,,6.5,6.75,6.25,6.25,6.5,6.25,6.25,low,below middle,high
+182,Евдокимов В.,,,7.0,7.75,7.25,7.75,7.25,7.5,7.75,middle,middle,low
+183,Евдокимов В.,,,7.0,7.75,7.0,6.75,7.0,7.25,7.0,below middle,middle,middle
+184,Евдокимов В.,,,6.0,7.75,7.5,7.75,7.75,7.5,7.5,middle,middle,low
+185,Евдокимов В.,,,7.5,8.0,7.75,7.75,7.75,7.75,7.75,middle,middle,low
+186,Евдокимов В.,,,7.25,7.25,7.25,7.25,7.25,7.0,7.0,middle,middle,middle
+187,Евдокимов В.,,,7.0,7.75,7.5,7.5,7.75,7.5,7.0,below middle,middle,below middle
+188,Евдокимов В.,,,8.0,7.25,7.0,7.25,7.25,7.25,7.0,below middle,below middle,middle
+189,Евдокимов В.,,,7.5,8.25,8.0,7.75,7.75,7.75,8.0,middle,middle,low
+190,Евдокимов В.,,,8.5,8.75,8.5,8.5,8.25,8.0,8.0,middle,above middle,low
+191,Евдокимов В.,,,7.25,8.0,8.0,7.75,7.5,7.5,7.75,middle,middle,low
+192,Евдокимов В.,,,7.75,8.25,7.75,8.0,7.75,7.75,7.75,middle,middle,low
+193,Евдокимов В.,,,6.5,7.25,6.25,6.5,6.5,6.5,6.25,low,low,middle
+194,Евдокимов В.,,,8.75,8.75,8.5,8.25,8.5,7.75,8.5,middle,high,low
+195,Евдокимов В.,,,6.5,7.75,7.75,7.75,7.75,7.5,7.5,below middle,middle,low
+196,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+197,Евдокимов В.,,,6.5,6.25,6.0,6.0,6.25,6.25,6.0,low,low,high
+198,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+199,Евдокимов В.,,,7.0,6.25,6.25,6.0,6.25,6.25,6.25,low,low,above middle
+200,Евдокимов В.,,,7.25,6.5,6.25,6.25,6.5,6.5,6.25,low,below middle,above middle
+201,Евдокимов В.,,,7.5,6.25,6.0,6.25,6.25,6.0,6.0,low,low,above middle
+202,Евдокимов В.,,,6.5,6.5,6.25,6.5,6.5,6.25,6.0,middle,middle,middle
+203,Евдокимов В.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+204,Евдокимов В.,,,6.0,6.25,6.0,6.0,6.0,6.0,6.0,middle,low,high
+205,Евдокимов В.,,,7.75,7.0,6.25,6.5,6.75,6.5,6.25,low,below middle,middle
+206,Евдокимов В.,,,7.5,7.25,7.5,7.25,7.5,7.25,7.0,middle,middle,middle
+207,Евдокимов В.,,,6.75,6.5,6.25,6.25,6.75,6.5,6.5,low,below middle,middle
+208,Евдокимов В.,,,7.75,7.75,6.25,7.25,7.0,6.75,6.0,middle,middle,middle
+209,Евдокимов В.,,,7.0,6.25,6.0,6.0,6.25,6.25,6.0,low,low,above middle
+210,Евдокимов В.,,,7.5,6.75,6.25,6.0,6.25,6.0,6.0,low,low,high
+212,Евдокимов В.,,,8.25,8.5,8.25,8.5,8.0,8.0,8.25,above middle,middle,low
+213,Евдокимов В.,,,7.25,7.75,7.5,8.0,7.75,7.75,7.5,middle,middle,low
+214,Евдокимов В.,,,8.0,8.0,7.75,7.75,8.0,7.75,7.75,middle,middle,low
+215,Евдокимов В.,,,8.0,7.75,7.25,7.5,7.0,7.25,7.0,middle,below middle,below middle
+216,Евдокимов В.,,,8.0,8.25,8.0,8.25,8.0,8.0,7.75,above middle,middle,low
+217,Евдокимов В.,,,7.25,7.75,7.75,8.0,7.75,7.5,7.0,middle,middle,low
+2,Нестеров А.,Tasty coffee -Эфиопия Гуджи,"Espresso roast, fine grind",8.0,7.75,7.5,7.0,8.0,6.75,8.0,low,middle,middle
+3,Нестеров А.,Tasty coffee- Смесь Натти,"Milk drinks roast, fine grind",6.5,6.0,6.75,,6.5,6.5,6.75,middle,middle,below middle
+4,Нестеров А.,Tasty coffee- смесь Фрутти,"Espresso roast, fine grind",7.0,8.0,6.5,6.5,7.0,6.0,7.0,low,middle,above middle
+5,Нестеров А.,Tasty coffee- Эфиопия Иргачефф Нат,"Espresso roast, fine grind",7.5,6.5,6.5,6.5,6.75,6.75,8.0,low,low,above middle
+6,Нестеров А.,Tasty coffee- Колумбия Богота,"Espresso roast, fine grind",7.0,7.0,7.5,8.5,8.0,8.25,7.15,middle,middle,low
+7,Нестеров А.,Tasty coffee- Эфиопия Оромия,"Espresso roast, fine grind",8.25,8.5,8.75,9.0,8.5,8.75,8.0,middle,middle,low
+8,Нестеров А.,Tasty coffee- Колумбия Буэнависта,"Filter roast, fine grind",8.0,7.0,6.0,8.5,8.0,8.0,7.0,middle,middle,low
+9,Нестеров А.,Tasty coffee-Китай Симао,"Espresso roast, fine grind",6.75,6.5,6.0,6.5,7.0,6.0,6.5,below middle,middle,below middle
+10,Нестеров А.,Tasty coffee- Бразилия Серрадо,"Espresso roast, fine grind",6.25,7.0,7.5,7.0,8.0,8.0,8.0,middle,middle,low
+11,Нестеров А.,Tasty coffee-Колумбия Черри Сантуарио,"Filter roast, fine grind",9.0,9.0,8.0,8.75,8.5,8.0,8.5,above middle,middle,low
+12,Нестеров А.,Tasty coffee- Фанки,"Espresso roast, medium grind",6.25,8.5,7.5,7.5,7.5,8.0,8.0,middle,middle,low
+13,Нестеров А.,Tasty coffee- Коста- Рика Сан Хосе,"Espresso roast, fine grind",7.5,8.25,8.0,8.25,8.0,7.25,7.25,middle,middle,middle
+14,Нестеров А.,,,6.25,7.5,7.5,6.75,7.75,8.0,8.0,low,middle,middle
+15,Нестеров А.,Tasty coffee- Бразилия Лагонья,"Filter roast, fine grind",9.0,9.0,8.5,9.0,8.5,8.5,8.0,middle,middle,low
+16,Нестеров А.,Tasty coffee- Флорал,"Espresso roast, fine grind",8.0,7.76,8.0,8.25,8.25,7.75,7.5,middle,middle,low
+17,Нестеров А.,Tasty coffee- Колумбия лайм сантуарио,"Filter roast, fine grind",8.5,8.5,8.75,8.0,8.0,8.5,8.0,middle,middle,low
+18,Нестеров А.,Tasty coffee- Боливия Маньяна,"Espresso roast, fine grind",7.75,7.75,6.75,7.25,8.0,8.0,8.0,middle,middle,middle
+19,Нестеров А.,Tasty coffee-Боливия Каранави,"Filter roast, fine grind",8.0,8.75,7.75,,8.0,8.5,8.0,middle,middle,below middle
+20,Нестеров А.,Tasty coffee- Берри,"Milk drinks roast, fine grind",6.0,6.0,6.0,6.0,6.5,6.0,6.75,low,middle,above middle
+21,Нестеров А.,Tasty coffee- Колумбия Ла Эксперанза Рохо,"Filter roast, fine grind",9.0,9.0,9.0,8.75,8.75,8.75,9.0,middle,middle,low
+22,Нестеров А.,Tasty coffee- Колумбия Эль Параисо,"Filter roast, fine grind",9.0,8.75,8.0,8.5,8.5,8.5,8.0,middle,middle,low
+23,Нестеров А.,Tasty coffee-Кэнди,"Milk drinks roast, fine grind",6.0,6.75,6.25,6.5,7.5,6.5,6.25,below middle,middle,middle
+24,Нестеров А.,Академия Кофе- Кения Риасаками,,9.25,9.0,8.5,8.5,8.75,9.0,8.75,middle,middle,low
+25,Нестеров А.,,,9.0,9.0,7.75,8.75,8.0,8.0,8.0,middle,middle,above middle
+26,Нестеров А.,Академия Кофе-Колумбия Дулима декаф,,8.0,8.0,8.0,8.0,8.0,9.5,8.25,middle,middle,low
+27,Нестеров А.,Академия Кофе- Эфиопия Хало Хартуме,,8.0,8.0,7.5,8.5,8.0,8.0,8.5,middle,middle,low
+29,Нестеров А.,Академия Кофе- Колумбия Перес,,,,,,,,,,middle,low
+31,Нестеров А.,Coffemania.ru- Перу Ла Чиримойя,Medium roast,7.0,7.75,7.0,7.5,8.0,8.25,8.5,below middle,middle,low
+32,Нестеров А.,Welder Catherine-Бразилия Ягуара из бочки,,9.0,9.0,8.75,8.5,8.75,8.0,8.75,middle,middle,low
+33,Нестеров А.,Welder Catherine-Эфиопия Лалиса,Espresso roast,7.0,7.5,7.0,7.0,7.0,7.0,7.5,middle,middle,below middle
+34,Нестеров А.,Welder Catherine-Колумбия Рафаэль айя,Filter roast,8.75,9.0,8.75,9.0,8.5,8.75,8.25,middle,middle,low
+35,Нестеров А.,Welder Catherine-Кения Рунгето G,Espresso roast,7.0,7.0,7.25,7.0,7.0,7.0,7.25,below middle,middle,middle
+36,Нестеров А.,Welder Catherine-Ява золотая,Filter roast,7.75,8.0,8.0,8.5,8.0,8.25,8.5,middle,middle,below middle
+37,Нестеров А.,Welder Catherine-Бразилия Бенисио,Filter roast,8.5,8.75,9.0,9.0,8.75,8.5,8.0,middle,middle,below middle
+38,Нестеров А.,Welder Catherine-Коста -Рика Ла Лупа,Filter roast,8.25,8.0,7.75,8.75,8.5,8.5,8.75,high,middle,low
+39,Нестеров А.,Welder Catherine- Коста- Рика Хуанра Монтеро,Filter roast,8.75,8.0,7.0,8.75,8.5,8.5,7.75,middle,middle,low
+40,Нестеров А.,Welder Catherine-Бразилия Ягуара Пиберри под молочко,Milk drinks roast,8.25,8.25,8.0,8.0,8.5,8.25,8.5,middle,middle,middle
+41,Нестеров А.,Welder Catherine-Индонезия Ява мытая,Filter roast,8.0,8.5,7.5,7.75,8.0,8.25,8.75,middle,middle,middle
+42,Нестеров А.,Welder Catherine-Кения Тиририка Ндунду АА,Filter roast,8.0,8.5,8.0,7.0,7.5,8.0,7.0,middle,middle,low
+43,Нестеров А.,Welder Catherine-Гватемала Пабло Годинес,Filter roast,7.0,8.0,8.0,8.75,8.0,8.75,8.75,middle,middle,low
+44,Нестеров А.,"Rockets coffee- Brazil, Uganda Robusta","Espresso roast, fine grind",7.75,8.0,7.5,7.0,7.75,7.5,7.5,middle,middle,middle
+45,Нестеров А.,Rockets coffee-Bolivia Java Los Rodrigiez,"Filter roast, fine grind",9.0,9.0,8.75,8.75,8.0,8.75,8.75,middle,middle,low
+46,Нестеров А.,"Rockets coffee- Peru, Brazil, Uganda Robusta","Espresso roast, fine grind",8.0,8.0,7.5,7.0,7.75,7.5,7.5,middle,middle,middle
+47,Нестеров А.,Rockets coffee- Kenya Chorongi AA,"Filter roast, fine grind",8.0,8.0,8.25,8.25,8.75,8.75,7.75,middle,high,low
+49,Нестеров А.,Welder Catherine- Перу Керомарка,Filter roast,8.0,8.0,8.0,7.5,8.0,8.5,8.0,middle,middle,below middle
+50,Нестеров А.,Welder Catherine- Бразилия Ягуара Пиберри,Espresso roast,9.0,9.25,9.0,9.0,8.75,8.75,9.0,middle,middle,low
+51,Нестеров А.,Coffemania.ru-Эфиопия Раро,Medium roast,8.75,9.0,8.75,9.0,9.0,8.75,8.0,middle,middle,low
+52,Нестеров А.,Coffemania.ru- Боливия Трапиче,Medium roast,7.0,7.5,7.5,8.0,8.0,8.0,7.25,middle,middle,middle
+58,Нестеров А.,Rockets coffee-Burundi Butegana,"Filter roast, fine grind",7.5,7.5,7.75,8.0,8.5,8.0,8.25,middle,middle,middle
+59,Нестеров А.,Rockets coffee-Honduras Joel Vasguez,"Filter roast, fine grind",7.5,8.0,7.75,8.0,8.75,8.5,8.25,middle,middle,low
+60,Нестеров А.,Rockets coffee- Ethiopia Arbegona,"Filter roast, fine grind",8.75,9.25,9.0,8.75,9.0,9.0,9.0,middle,high,low
+61,Нестеров А.,Welder Catherine- Боливия Капакабана,Filter roast,8.5,8.5,8.25,8.5,8.5,8.5,8.75,middle,middle,low
+62,Нестеров А.,"Rockets coffee-Brazil, Ethiopia","Espresso roast, fine grind",7.5,8.0,7.25,7.0,7.75,7.25,7.5,middle,middle,middle
+63,Нестеров А.,Чёрная дыра – Руанда Гисанга,Anaerobic processing,7.0,8.0,7.25,6.75,7.5,6.75,8.25,below middle,middle,middle
+64,Нестеров А.,Welder Catherine – Колумбия Vecinos: Рейналдо Лопес,Filter roast,8.75,8.75,8.75,8.75,8.5,8.0,8.0,above middle,middle,low
+65,Нестеров А.,Welder Catherine – Перу Эстер Фернандес,Filter roast,7.0,7.5,7.0,7.5,7.5,6.75,6.5,above middle,middle,middle
+66,Нестеров А.,- Суматра Айван Патра,Filter roast,6.5,7.25,6.75,7.25,6.5,6.75,6.5,middle,below middle,middle
+67,Нестеров А.,- Кения Рукира,Filter roast,7.5,8.25,7.75,7.5,7.75,7.25,7.5,middle,middle,below middle
+68,Нестеров А.,- Колумбия Эль Бомбо,Filter roast,6.75,7.25,8.25,7.25,7.25,6.5,7.0,middle,middle,middle
+69,Нестеров А.,Poetti – DAILY Arabica,Medium roast,6.5,7.0,7.0,7.25,7.25,7.25,6.5,middle,middle,below middle
+70,Нестеров А.,Jardin – Bravo Brazilia,Dark roast,6.25,6.5,6.0,6.0,6.25,6.5,6.25,low,below middle,middle
+71,Нестеров А.,Poetti – DAILY Classic Crema,Medium roast,6.5,6.5,6.25,6.0,6.5,6.5,6.25,low,middle,middle
+72,Нестеров А.,Poetti - Leggenda,Medium roast,6.5,7.0,7.0,7.25,7.25,7.0,6.75,middle,middle,low
+73,Нестеров А.,Jardin – Americano Crema,Medium roast,6.75,7.5,7.5,7.25,8.0,7.75,7.75,middle,above middle,low
+74,Нестеров А.,Jardin – Café Eclair,Light roast,6.5,7.5,7.5,7.25,8.0,7.75,6.75,middle,above middle,low
+75,Нестеров А.,Jardin – Dessert Cup,Dark roast,6.75,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+76,Нестеров А.,Jardin – Espresso di Milano,Medium roast,7.0,6.75,6.5,6.5,6.5,6.0,6.0,below middle,middle,middle
+77,Нестеров А.,Aroti-Vietnam,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+78,Нестеров А.,Aroti-Excellent,Medium roast,6.25,6.0,6.0,6.0,6.0,6.25,6.0,low,low,above middle
+79,Нестеров А.,Cart Noire-Original,,7.75,7.25,7.5,7.5,7.25,7.25,7.25,middle,middle,low
+80,Нестеров А.,Cart Noire-Crema Delice,,7.25,7.25,7.25,7.5,7.25,7.25,7.5,middle,middle,low
+81,Нестеров А.,Жокей- традиционный,Medium roast,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+82,Нестеров А.,Жокей-Классический( Арабика),Medium roast,6.75,6.25,6.0,6.0,6.25,6.25,6.25,low,below middle,above middle
+83,Нестеров А.,Lalibela Coffee- Classic,Medium roast,7.5,6.25,6.0,6.0,6.0,6.0,6.0,low,low,low
+84,Нестеров А.,Жокей-Cafee Italiano,Dark roast,6.5,6.5,6.0,6.0,6.5,6.25,6.0,low,middle,above middle
+85,Нестеров А.,Jardin- Ethiopia Euphoria,Light roast,8.0,7.75,7.75,7.5,7.5,7.75,8.0,middle,middle,low
+86,Нестеров А.,MakBush- Fresh Roasted,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+87,Нестеров А.,Norr - Arabica,,6.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+88,Нестеров А.,Elli- Arabica,Medium roast,6.5,6.5,6.0,6.0,6.0,6.0,6.0,low,low,middle
+89,Нестеров А.,Zerno Coffee – Arabica gold,,7.25,6.5,6.5,6.75,6.75,6.5,6.0,middle,middle,middle
+90,Нестеров А.,CoffeeOnn - Arabica,Medium roast,8.5,6.25,6.0,6.0,6.0,6.0,6.75,low,low,low
+91,Нестеров А.,CoffeeOnn - Arabica,Dark roast,6.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,low
+92,Нестеров А.,Lavazza – Espresso italiano,Light roast,7.25,7.75,7.5,7.5,7.5,7.25,6.75,middle,middle,low
+94,Нестеров А.,Veronese - Arabica,Medium roast,6.75,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+95,Нестеров А.,Lalibela coffee - lunch,Medium roast,8.75,8.0,7.25,7.0,7.25,7.0,8.0,middle,middle,low
+96,Нестеров А.,Lalibela coffee - Espresso,Medium roast,7.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,low
+101,Нестеров А.,Aroti - Dynamic,Medium roast,6.0,6.25,6.0,6.0,6.0,6.0,6.0,low,low,low
+102,Нестеров А.,Julius Meinl - Jubilaum,Medium roast,6.5,7.5,7.5,7.25,7.5,7.5,7.5,middle,middle,low
+103,Нестеров А.,Giraffe coffee – Уганда робуста,Medium roast,6.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,low
+104,Нестеров А.,Regola Del The P - Grande,Medium roast,6.25,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+105,Нестеров А.,Jardin – Original ORO,Medium roast,6.25,6.75,6.25,6.25,6.0,6.0,6.0,middle,low,middle
+106,Нестеров А.,Coffee Break - Crema,Espresso roast,6.25,7.5,7.0,7.5,6.5,6.0,6.0,above middle,below middle,middle
+107,Нестеров А.,Концепция кофе - Brazil Cerrado,,6.5,8.25,7.75,7.5,7.5,7.5,7.25,above middle,middle,low
+108,Нестеров А.,Концепция кофе – Crema Premium,,7.0,6.0,6.0,6.5,6.0,6.0,6.0,middle,low,high
+109,Нестеров А.,Концепция кофе – Colombia Subremo Quindio,,8.0,7.5,7.0,7.5,7.25,6.75,6.5,middle,middle,below middle
+110,Нестеров А.,Концепция кофе – Vetnam Lotus Elite,,6.25,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+111,Нестеров А.,Концепция кофе – Costa Rica Tarrazu Colibra,,6.75,7.25,6.75,7.75,7.5,7.5,7.5,above middle,middle,low
+112,Нестеров А.,Концепция кофе – Ethiopia Sidamo,,6.5,7.75,7.25,8.25,7.75,7.75,8.0,above middle,middle,low
+113,Нестеров А.,Концепция кофе - Сальвадор,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+114,Нестеров А.,Концепция кофе - Папуа,,7.0,8.25,7.5,8.0,7.5,7.5,7.25,middle,middle,low
+115,Нестеров А.,Концепция кофе - Перу,,7.5,6.0,6.0,6.25,6.5,7.0,6.25,middle,middle,low
+116,Нестеров А.,Концепция кофе - Гондурас,,7.0,7.5,7.0,7.75,8.5,8.5,7.75,above middle,above middle,low
+117,Нестеров А.,Концепция кофе - Кения,,7.5,7.25,7.25,7.5,7.5,7.25,7.25,above middle,middle,below middle
+118,Нестеров А.,Концепция кофе - Индонезия,,7.25,7.5,7.5,7.25,7.5,7.5,7.0,middle,middle,low
+119,Нестеров А.,Red Heat roasters – Сальвадор Блоссом,,7.75,8.0,8.25,8.75,8.5,8.5,8.5,above middle,above middle,low
+120,Нестеров А.,,,7.0,7.5,7.5,7.75,7.5,7.5,7.5,middle,middle,low
+121,Нестеров А.,,,6.5,6.0,6.0,6.0,6.0,6.5,7.0,low,low,middle
+122,Нестеров А.,,,6.75,6.75,6.5,6.25,6.25,6.0,6.0,below middle,below middle,middle
+123,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,below middle,below middle,middle
+124,Нестеров А.,,,6.5,7.5,7.25,6.0,6.5,6.5,7.0,below middle,middle,middle
+127,Нестеров А.,,,6.0,6.0,6.25,6.25,6.25,6.0,6.0,low,below middle,above middle
+128,Нестеров А.,,,6.5,7.0,6.25,6.75,6.5,6.0,6.0,low,middle,middle
+129,Нестеров А.,,,6.5,6.5,6.0,6.25,6.0,6.25,6.0,middle,middle,middle
+130,Нестеров А.,,,6.0,6.0,6.0,6.25,6.0,6.0,6.0,low,low,above middle
+131,Нестеров А.,,,6.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+132,Нестеров А.,,,6.0,6.75,6.25,6.25,6.0,6.0,6.0,middle,low,above middle
+133,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+134,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+135,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,above middle
+136,Нестеров А.,,,6.5,6.5,6.0,6.75,6.25,6.5,6.0,below middle,below middle,middle
+137,Нестеров А.,,,7.25,7.25,7.0,7.0,7.0,6.75,6.5,below middle,middle,middle
+138,Нестеров А.,,,7.0,7.5,7.25,7.25,7.0,6.75,7.0,middle,middle,below middle
+139,Нестеров А.,,,7.5,7.0,6.75,7.5,7.25,7.0,7.5,middle,middle,middle
+140,Нестеров А.,,,6.0,7.0,6.5,6.5,6.5,6.5,7.0,middle,middle,middle
+141,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+142,Нестеров А.,,,6.0,6.75,6.0,6.25,6.0,6.0,6.0,below middle,below middle,above middle
+143,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+144,Нестеров А.,,,6.5,7.5,6.5,7.0,6.75,6.5,7.0,below middle,middle,middle
+145,Нестеров А.,,,6.0,6.25,6.25,6.0,6.0,6.0,6.5,low,low,middle
+146,Нестеров А.,,,6.0,6.75,6.75,6.75,6.75,6.75,6.5,middle,middle,below middle
+147,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+148,Нестеров А.,,,6.0,6.75,6.75,7.0,7.0,7.0,7.0,below middle,middle,below middle
+149,Нестеров А.,,,6.5,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+150,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.25,low,low,high
+151,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+152,Нестеров А.,,,8.75,8.75,8.75,8.75,8.5,8.5,8.5,high,middle,low
+153,Нестеров А.,,,7.5,7.75,7.5,7.75,7.5,7.75,7.5,middle,middle,low
+162,Нестеров А.,,,7.5,8.25,8.25,8.5,8.25,8.0,8.25,above middle,middle,low
+163,Нестеров А.,,,7.0,7.75,7.75,8.0,8.0,8.0,8.25,middle,middle,low
+164,Нестеров А.,,,7.25,7.75,7.5,7.75,7.5,7.25,7.25,middle,middle,low
+165,Нестеров А.,,,7.25,7.75,7.5,7.75,7.75,7.75,7.75,middle,middle,below middle
+166,Нестеров А.,,,7.75,8.0,7.75,8.0,7.75,7.75,7.5,middle,middle,low
+167,Нестеров А.,,,7.25,7.75,7.25,7.25,7.5,7.5,7.75,middle,middle,low
+169,Нестеров А.,,,8.75,8.5,8.25,8.0,8.0,7.75,8.0,middle,middle,low
+170,Нестеров А.,,,8.0,7.75,7.5,7.75,7.75,7.5,7.25,middle,middle,low
+171,Нестеров А.,,,7.75,8.25,8.0,8.5,8.5,8.25,7.75,above middle,above middle,low
+172,Нестеров А.,,,7.25,7.75,7.5,7.5,7.5,7.5,7.25,middle,middle,below middle
+173,Нестеров А.,,,7.25,7.5,6.75,6.75,7.0,7.0,7.0,below middle,middle,below middle
+174,Нестеров А.,,,6.75,7.75,7.5,7.5,7.5,7.25,7.25,middle,middle,below middle
+179,Нестеров А.,,,8.25,8.25,8.25,8.5,8.25,8.25,8.25,above middle,middle,low
+180,Нестеров А.,,,7.25,7.0,6.75,7.25,7.0,7.25,7.25,above middle,middle,low
+181,Нестеров А.,,,6.5,6.0,6.0,6.0,6.0,6.25,6.25,low,low,above middle
+182,Нестеров А.,,,7.5,8.25,8.0,8.5,8.0,7.75,8.0,above middle,middle,low
+183,Нестеров А.,,,6.75,6.75,6.0,6.75,6.75,7.0,7.0,middle,middle,low
+184,Нестеров А.,,,6.5,8.0,7.75,7.5,7.75,7.5,7.75,middle,middle,low
+185,Нестеров А.,,,8.0,8.25,8.0,8.0,8.0,8.0,7.75,middle,middle,low
+186,Нестеров А.,,,7.0,7.0,6.75,7.25,7.25,6.75,6.75,middle,middle,middle
+187,Нестеров А.,,,7.0,7.5,7.5,7.75,7.5,7.5,7.25,middle,middle,low
+188,Нестеров А.,,,7.5,7.5,6.75,7.0,7.0,7.25,7.0,middle,middle,below middle
+189,Нестеров А.,,,7.5,,7.0,7.0,7.0,7.0,7.0,above middle,middle,low
+190,Нестеров А.,,,8.25,8.5,8.5,8.75,8.25,8.0,8.0,above middle,above middle,low
+191,Нестеров А.,,,8.0,8.5,8.5,8.75,8.5,7.75,7.75,above middle,above middle,low
+192,Нестеров А.,,,7.5,8.5,7.75,8.0,8.0,8.0,7.0,above middle,middle,low
+193,Нестеров А.,,,6.75,7.25,6.75,6.5,6.5,7.0,7.25,middle,middle,below middle
+194,Нестеров А.,,,9.0,9.0,8.75,8.75,8.5,8.75,8.5,above middle,above middle,low
+195,Нестеров А.,,,7.25,7.25,6.75,7.25,7.5,7.5,7.25,middle,middle,low
+196,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+197,Нестеров А.,,,6.5,6.5,6.5,6.25,6.0,6.0,6.0,low,low,above middle
+198,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+199,Нестеров А.,,,6.5,6.25,6.0,6.25,6.0,6.25,6.0,low,low,middle
+200,Нестеров А.,,,6.75,6.25,6.0,6.25,6.25,6.25,6.25,below middle,middle,middle
+201,Нестеров А.,,,6.0,7.0,6.5,6.25,6.25,6.25,6.75,low,low,above middle
+202,Нестеров А.,,,7.5,8.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+203,Нестеров А.,,,6.25,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+204,Нестеров А.,,,6.0,6.0,6.0,6.0,6.0,6.0,6.0,low,low,high
+205,Нестеров А.,,,7.0,6.75,6.25,6.5,6.75,6.25,6.25,below middle,middle,middle
+206,Нестеров А.,,,7.5,8.0,7.25,7.25,7.25,6.5,6.25,middle,middle,middle
+207,Нестеров А.,,,6.5,6.25,6.0,6.0,6.25,6.0,6.25,low,middle,middle
+208,Нестеров А.,,,7.5,7.5,6.75,7.0,7.5,6.75,7.5,middle,middle,middle
+209,Нестеров А.,,,7.75,6.0,6.0,6.0,6.0,6.0,6.0,low,low,middle
+210,Нестеров А.,,,7.75,6.0,6.0,6.0,6.25,6.0,6.5,low,below middle,above middle
+212,Нестеров А.,,,7.5,8.5,8.0,8.5,8.25,8.0,8.5,middle,middle,low
+213,Нестеров А.,,,7.0,7.5,7.5,7.25,7.0,7.25,7.25,middle,middle,low
+214,Нестеров А.,,,8.0,7.5,7.25,7.5,7.25,7.0,7.25,middle,middle,middle
+215,Нестеров А.,,,7.0,8.0,8.0,8.5,8.5,8.25,8.25,middle,above middle,low
+216,Нестеров А.,,,8.5,8.5,8.0,8.5,8.75,8.75,8.5,above middle,above middle,low
+217,Нестеров А.,,,7.0,7.25,7.0,7.0,7.25,7.25,7.75,middle,middle,low
+1,Печуркин А.,Tasty coffee-Бразилия Эдуардо Косте,"Filter roast, fine grind",7.25,7.25,7.25,7.25,7.5,7.5,7.75,middle,middle,below middle
+2,Печуркин А.,Tasty coffee -Эфиопия Гуджи,"Espresso roast, fine grind",7.75,7.75,7.25,7.75,7.5,7.0,7.25,middle,middle,middle
+3,Печуркин А.,Tasty coffee- Смесь Натти,"Milk drinks roast, fine grind",7.0,7.0,7.0,7.0,7.25,7.0,7.0,below middle,below middle,above middle
+4,Печуркин А.,Tasty coffee- смесь Фрутти,"Espresso roast, fine grind",7.0,7.0,7.25,6.75,7.25,6.75,7.25,low,below middle,above middle
+5,Печуркин А.,Tasty coffee- Эфиопия Иргачефф Нат,"Espresso roast, fine grind",7.0,6.75,7.0,7.0,7.25,7.25,7.25,low,below middle,middle
+6,Печуркин А.,Tasty coffee- Колумбия Богота,"Espresso roast, fine grind",8.0,7.75,7.75,7.75,7.5,7.5,7.5,middle,middle,middle
+7,Печуркин А.,Tasty coffee- Эфиопия Оромия,"Espresso roast, fine grind",7.0,7.25,7.25,7.5,7.25,7.25,6.75,below middle,below middle,middle
+8,Печуркин А.,Tasty coffee- Колумбия Буэнависта,"Filter roast, fine grind",7.25,7.5,7.5,7.25,7.5,7.0,7.5,above middle,below middle,low
+9,Печуркин А.,Tasty coffee-Китай Симао,"Espresso roast, fine grind",7.75,7.25,7.0,6.75,7.25,7.25,7.0,above middle,below middle,middle
+10,Печуркин А.,Tasty coffee- Бразилия Серрадо,"Espresso roast, fine grind",7.75,7.5,7.5,7.75,7.25,6.75,7.0,middle,middle,middle
+11,Печуркин А.,Tasty coffee-Колумбия Черри Сантуарио,"Filter roast, fine grind",7.25,8.0,8.0,7.75,7.5,7.75,8.0,above middle,middle,below middle
+12,Печуркин А.,Tasty coffee- Фанки,"Espresso roast, medium grind",7.75,7.5,7.5,7.75,7.5,7.5,7.5,middle,middle,below middle
+13,Печуркин А.,Tasty coffee- Коста- Рика Сан Хосе,"Espresso roast, fine grind",7.5,7.5,7.25,7.25,7.5,7.5,7.25,low,middle,middle
+15,Печуркин А.,Tasty coffee- Бразилия Лагонья,"Filter roast, fine grind",8.75,9.0,8.5,8.75,8.75,8.5,8.75,above middle,above middle,low
+16,Печуркин А.,Tasty coffee- Флорал,"Espresso roast, fine grind",7.25,7.5,7.25,7.25,7.5,7.5,7.75,below middle,below middle,middle
+17,Печуркин А.,Tasty coffee- Колумбия лайм сантуарио,"Filter roast, fine grind",8.5,8.75,8.5,8.5,8.75,8.5,8.0,middle,above middle,low
+18,Печуркин А.,Tasty coffee- Боливия Маньяна,"Espresso roast, fine grind",7.75,7.5,7.0,7.5,7.5,7.5,7.25,middle,middle,middle
+19,Печуркин А.,Tasty coffee-Боливия Каранави,"Filter roast, fine grind",8.0,8.0,7.5,7.25,7.5,7.75,7.25,middle,below middle,below middle
+20,Печуркин А.,Tasty coffee- Берри,"Milk drinks roast, fine grind",7.0,7.5,7.0,6.75,7.25,7.25,7.25,above middle,middle,middle
+21,Печуркин А.,Tasty coffee- Колумбия Ла Эксперанза Рохо,"Filter roast, fine grind",7.5,7.75,7.5,7.75,8.0,8.0,8.0,above middle,above middle,low
+22,Печуркин А.,Tasty coffee- Колумбия Эль Параисо,"Filter roast, fine grind",9.0,9.0,8.0,8.75,8.75,8.75,8.75,middle,above middle,low
+23,Печуркин А.,Tasty coffee-Кэнди,"Milk drinks roast, fine grind",7.25,7.75,7.5,7.5,7.5,7.25,7.0,middle,middle,middle
+27,Печуркин А.,Академия Кофе- Эфиопия Хало Хартуме,,7.25,7.5,7.75,7.75,7.75,7.25,7.5,middle,below middle,below middle
+29,Печуркин А.,Академия Кофе- Колумбия Перес,,8.0,8.75,8.5,8.0,8.5,8.5,7.75,middle,above middle,low
+30,Печуркин А.,Coffemania.ru-Эспрессо,Medium roast,6.75,8.0,7.5,7.5,7.5,7.25,7.0,middle,below middle,below middle
+31,Печуркин А.,Coffemania.ru- Перу Ла Чиримойя,Medium roast,7.5,7.5,7.0,7.5,7.5,7.25,7.0,above middle,middle,middle
+32,Печуркин А.,Welder Catherine-Бразилия Ягуара из бочки,,8.5,8.75,8.0,8.0,7.75,8.0,8.25,middle,middle,below middle
+33,Печуркин А.,Welder Catherine-Эфиопия Лалиса,Espresso roast,7.25,7.75,7.25,7.5,7.5,7.25,7.5,below middle,middle,below middle
+34,Печуркин А.,Welder Catherine-Колумбия Рафаэль айя,Filter roast,8.0,9.0,8.75,8.75,8.75,8.75,8.75,above middle,above middle,low
+35,Печуркин А.,Welder Catherine-Кения Рунгето G,Espresso roast,8.25,7.75,7.0,7.25,7.5,7.5,7.5,above middle,middle,middle
+36,Печуркин А.,Welder Catherine-Ява золотая,Filter roast,8.5,8.75,8.5,8.75,8.75,8.5,8.5,above middle,middle,below middle
+37,Печуркин А.,Welder Catherine-Бразилия Бенисио,Filter roast,8.75,8.5,7.75,8.5,8.75,8.25,8.0,above middle,above middle,below middle
+38,Печуркин А.,Welder Catherine-Коста -Рика Ла Лупа,Filter roast,8.5,8.75,8.75,8.75,8.5,8.5,8.5,above middle,above middle,below middle
+39,Печуркин А.,Welder Catherine- Коста- Рика Хуанра Монтеро,Filter roast,7.75,8.5,7.75,7.5,7.75,8.0,7.75,high,middle,low
+40,Печуркин А.,Welder Catherine-Бразилия Ягуара Пиберри под молочко,Milk drinks roast,7.5,7.25,6.75,7.0,7.0,6.75,7.0,middle,below middle,above middle
+41,Печуркин А.,Welder Catherine-Индонезия Ява мытая,Filter roast,7.25,7.75,7.25,7.5,7.25,7.5,7.75,middle,middle,below middle
+42,Печуркин А.,Welder Catherine-Кения Тиририка Ндунду АА,Filter roast,7.75,7.5,7.5,7.75,7.5,7.5,7.75,above middle,middle,below middle
+43,Печуркин А.,Welder Catherine-Гватемала Пабло Годинес,Filter roast,7.5,7.5,7.75,7.25,7.25,7.25,7.5,below middle,below middle,middle
+44,Печуркин А.,"Rockets coffee- Brazil, Uganda Robusta","Espresso roast, fine grind",6.75,7.25,7.0,6.75,7.0,7.0,7.75,low,low,above middle
+45,Печуркин А.,Rockets coffee-Bolivia Java Los Rodrigiez,"Filter roast, fine grind",8.0,7.75,7.25,7.5,7.5,7.25,7.5,middle,middle,low
+46,Печуркин А.,"Rockets coffee- Peru, Brazil, Uganda Robusta","Espresso roast, fine grind",6.75,7.0,7.0,6.75,6.75,7.0,7.5,low,low,above middle
+47,Печуркин А.,Rockets coffee- Kenya Chorongi AA,"Filter roast, fine grind",7.25,7.5,7.5,7.25,7.5,7.25,7.75,above middle,middle,above middle
+48,Печуркин А.,Welder Catherine- Эфиопия Сакача,Filter roast,7.5,7.75,8.0,8.0,8.25,8.0,8.25,middle,above middle,low
+49,Печуркин А.,Welder Catherine- Перу Керомарка,Filter roast,7.75,7.5,7.25,7.25,7.25,7.25,7.5,middle,middle,middle
+50,Печуркин А.,Welder Catherine- Бразилия Ягуара Пиберри,Espresso roast,7.5,7.25,7.5,7.25,7.0,7.25,7.25,below middle,below middle,middle
+51,Печуркин А.,Coffemania.ru-Эфиопия Раро,Medium roast,7.75,8.5,8.0,8.0,8.0,8.0,8.0,middle,middle,low
+52,Печуркин А.,Coffemania.ru- Боливия Трапиче,Medium roast,8.0,8.0,7.75,7.5,7.75,7.75,7.5,middle,middle,below middle
+53,Печуркин А.,Rockets coffee- Colombia El indio,"Filter roast, fine grind",7.75,8.0,8.0,7.75,7.75,8.0,7.75,middle,middle,low
+54,Печуркин А.,Rockets coffee- Ethiopia Arbegona,"Filter / Espresso roast, fine grind",8.0,8.0,7.75,7.75,7.75,7.75,7.25,middle,middle,low
+55,Печуркин А.,Rockets coffee- Dekaf,"Filter roast, fine grind",7.25,7.75,7.75,7.75,7.5,7.5,7.5,middle,middle,below middle
+56,Печуркин А.,Rockets coffee- Rwanda Muteteli,"Filter roast, fine grind",7.75,7.75,8.0,7.75,7.75,7.5,7.5,middle,middle,low
+57,Печуркин А.,"Rockets coffee- Эфиопия, колумбия","Espresso roast, fine grind",7.75,7.5,7.5,7.5,7.5,7.5,7.5,middle,below middle,below middle
+58,Печуркин А.,Rockets coffee-Burundi Butegana,"Filter roast, fine grind",7.5,7.5,7.75,7.75,7.5,7.75,7.5,middle,middle,below middle
+59,Печуркин А.,Rockets coffee-Honduras Joel Vasguez,"Filter roast, fine grind",7.25,7.5,7.5,7.5,7.5,7.5,7.25,middle,middle,below middle
+60,Печуркин А.,Rockets coffee- Ethiopia Arbegona,"Filter roast, fine grind",8.0,8.25,7.75,7.75,7.5,7.75,8.0,middle,middle,below middle
+61,Печуркин А.,Welder Catherine- Боливия Капакабана,Filter roast,7.5,7.5,7.75,7.5,7.25,7.5,7.75,middle,middle,below middle
+62,Печуркин А.,"Rockets coffee-Brazil, Ethiopia","Espresso roast, fine grind",7.5,7.5,7.5,7.25,7.25,7.25,7.5,below middle,below middle,above middle
