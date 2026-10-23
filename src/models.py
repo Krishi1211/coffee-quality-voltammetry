@@ -94,3 +94,42 @@ class PerElectrodePCA(BaseEstimator, TransformerMixin):
 
 
 # ---------------------------------------------------------------- models
+def learners():
+    inner = KFold(5, shuffle=True, random_state=SEED)
+    return {
+        "ridge": make_pipeline(StandardScaler(), RidgeCV(alphas=ALPHAS)),  # efficient LOO (GCV)
+        "lasso": make_pipeline(StandardScaler(), LassoCV(cv=inner, alphas=30, max_iter=20000, random_state=SEED)),
+        "enet": make_pipeline(StandardScaler(), ElasticNetCV(l1_ratio=[.1, .5, .9], cv=inner, alphas=30,
+                                                             max_iter=20000, random_state=SEED)),
+        "svr": GridSearchCV(make_pipeline(StandardScaler(), SVR(kernel="rbf")),
+                            {"svr__C": [1, 10, 100], "svr__gamma": ["scale", 0.1, 0.01, 0.001],
+                             "svr__epsilon": [0.1]}, cv=inner, scoring="neg_mean_squared_error"),
+        "rf": RandomForestRegressor(n_estimators=300, max_depth=5, min_samples_leaf=3, random_state=SEED, n_jobs=-1),
+        "gbr": GradientBoostingRegressor(n_estimators=200, max_depth=3, learning_rate=0.05, subsample=0.8,
+                                         random_state=SEED),
+    }
+
+
+def metrics(y, p):
+    ss = ((y - y.mean()) ** 2).sum()
+    return {"r2": float(1 - ((y - p) ** 2).sum() / ss), "rmse": float(np.sqrt(((y - p) ** 2).mean())),
+            "mae": float(np.abs(y - p).mean()), "r": float(np.corrcoef(y, p)[0, 1]),
+            "calib_slope": float(np.polyfit(p, y, 1)[0]), "calib_int": float(np.polyfit(p, y, 1)[1])}
+
+
+def boot_ci(y, p, B=2000, seed=SEED):
+    rng = np.random.default_rng(seed); n = len(y); r2 = []
+    for _ in range(B):
+        i = rng.integers(0, n, n)
+        yy, pp = y[i], p[i]
+        r2.append(1 - ((yy - pp) ** 2).sum() / ((yy - yy.mean()) ** 2).sum())
+    return [float(np.percentile(r2, 2.5)), float(np.percentile(r2, 97.5))]
+
+
+def evaluate(model, X, y, cv, groups=None):
+    p = cross_val_predict(model, X, y, cv=cv, groups=groups, n_jobs=-1 if not hasattr(model, "n_jobs") else None)
+    m = metrics(y, p); m["r2_ci"] = boot_ci(y, p)
+    return m, p
+
+
+# ---------------------------------------------------------------- main
