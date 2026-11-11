@@ -1,0 +1,22 @@
+{'n_coffees': 167, 'points_per_electrode': {'au': 5698, 'cu': 5698, 'gc': 5698, 'ni': 5698}, 'n_producers': 25}
+LOPO  summary+ridge          R2=0.398 [0.268,0.500] RMSE=0.560
+LOPO  summary+lasso          R2=0.404 [0.279,0.503] RMSE=0.557
+LOPO  summary+enet           R2=0.399 [0.275,0.498] RMSE=0.559
+LOPO  summary+svr            R2=0.385 [0.242,0.501] RMSE=0.566
+LOPO  summary+rf             R2=0.379 [0.250,0.492] RMSE=0.569
+LOPO  summary+gbr            R2=0.372 [0.233,0.487] RMSE=0.572
+LOPO  downsampled+ridge      R2=0.416 [0.298,0.519] RMSE=0.552
+LOPO  downsampled+lasso      R2=0.395 [0.281,0.492] RMSE=0.561
+LOPO  downsampled+enet       R2=0.414 [0.301,0.510] RMSE=0.552
+LOPO  downsampled+svr        R2=0.447 [0.323,0.550] RMSE=0.536
+LOPO  downsampled+rf         R2=0.447 [0.334,0.545] RMSE=0.536
+LOPO  downsampled+gbr        R2=0.451 [0.333,0.555] RMSE=0.535
+LOPO  pca+ridge              R2=0.360 [0.219,0.477] RMSE=0.577
+LOPO  pca+svr                R2=0.440 [0.332,0.539] RMSE=0.540
+LOPO  pca+rf                 R2=0.436 [0.327,0.530] RMSE=0.542
+LOPrO summary+ridge          R2=0.291 [0.149,0.411]
+LOPrO summary+svr            R2=0.177 [0.053,0.283]
+LOPrO summary+rf             R2=0.267 [0.147,0.366]
+LOPrO downsampled+ridge      R2=0.348 [0.223,0.455]
+roast check {'roast_only': 0.549, 'voltammetry_only': 0.337, 'both': 0.53}
+individual 0.371 [0.29442458379548414, 0.4384563780498914]
