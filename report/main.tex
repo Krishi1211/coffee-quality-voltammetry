@@ -1,0 +1,230 @@
+\documentclass[10pt,letterpaper]{article}
+
+% NeurIPS-like layout (5.5in x 9in text block, Times)
+\usepackage[textwidth=5.5in,textheight=9in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+
+\input{numbers}
+
+\begin{document}
+
+% ------------------------------------------------------------------ cover page
+\begin{titlepage}
+\centering
+\vspace*{1.2in}
+{\LARGE\bfseries Predicting Coffee Quality from\\[4pt] Electrochemical Fingerprints\par}
+\vspace{0.25in}
+{\large STA 221: Advanced Machine Learning, Fall 2026 --- Final Project Report\par}
+\vspace{0.5in}
+\begin{tabular}{ll}
+Ashay Katkar & \texttt{akatkar@ucdavis.edu}\\
+Aryan Madhur Hamine & \texttt{ahamine@ucdavis.edu}\\
+Urmil Jatin Chandarana & \texttt{uchandar@ucdavis.edu}\\
+Krishi Prashant Shah & \texttt{krishah@ucdavis.edu}
+\end{tabular}
+
+\vspace{0.5in}
+\begin{minipage}{4.6in}
+\textbf{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Ashay Katkar: [fill in]
+\item Aryan Madhur Hamine: [fill in]
+\item Urmil Jatin Chandarana: [fill in]
+\item Krishi Prashant Shah: [fill in]
+\end{itemize}
+\vspace{6pt}
+\textbf{Code.} All code needed to reproduce every number and figure: \url{https://github.com/[your-repo]}
+\end{minipage}
+\vfill
+{\small December 11, 2026\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------ title + abstract
+\begin{center}
+{\Large\bfseries Predicting Coffee Quality from Electrochemical Fingerprints\par}
+\vspace{6pt}
+{\small Ashay Katkar \quad Aryan Madhur Hamine \quad Urmil Jatin Chandarana \quad Krishi Prashant Shah\\
+University of California, Davis\par}
+\end{center}
+
+\begin{abstract}
+\noindent Expert cupping panels define coffee quality but are slow and costly. We ask how much of a certified Q-grader panel's verdict a four-electrode cyclic-voltammetry ``electronic tongue'' can reproduce, using the open Coffee Taste 2025 dataset (\NCoffees{} coffees with both measurements). We first estimate the panel's own reliability with a crossed random-effects model: \ShareCoffee{} of rating variance is attributable to the coffee and only \ShareGrader{} to the grader, giving a reliability ceiling of $\mathrm{ICC} = \ICCk{}$ for panel means. We then compare six learners on three representations of 22{,}792-dimensional voltammograms, with all preprocessing nested inside leave-one-product-out cross-validation. The best model (gradient boosting on a downsampled sweep) reaches out-of-sample $R^2 = \BestRtwo{}$ (95\% CI \BestLo{}--\BestHi{}), about half of the ceiling, and all fifteen model--feature combinations fall between 0.36 and 0.45. Two checks temper this result. Holding out whole producers lowers $R^2$ to about 0.18--0.35, and on the \RoastN{} coffees with recorded roast and grind, those labels alone predict quality better ($R^2 = \RoastOnly{}$) than voltammetry ($\VoltOnly{}$), with no gain from combining them. Voltammetry therefore carries real, reproducible quality information, but much of it appears to reflect roast and processing rather than finer differences between coffees.
+\end{abstract}
+
+\input{front}
+
+% =========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{The panel is reliable, and the ceiling is high}
+
+Table~\ref{tab:variance} and Figure~\ref{fig:attr} summarize the variance decomposition. The coffee accounts for \ShareCoffee{} of the variance in individual scores, the grader for \ShareGrader{}, and residual disagreement for \ShareResid{}. Grader means differ by at most about half a point (\GraderMeanMin{} to \GraderMeanMax{}), and the random-effects model absorbs these offsets. With a harmonic-mean panel size of $\tilde k = \Khar{}$, the reliability of a panel mean is $\mathrm{ICC}(\tilde k) = \ICCk{}$; a single grader's reliability is $\mathrm{ICC}(1) = \ICCone{}$. The split-half Spearman--Brown check on the \SBn{} coffees with two or four graders gives a similar value, \SBmean{} (\SBlo{}--\SBhi{} across random splits), slightly higher because those panels are on average larger.
+
+So a perfect instrument could explain about 90\% of the variance in panel means and about 78\% of the variance in individual scores. Every attribute is reliable (ICC 0.79--0.89), with acidity the most reliable and aroma the least.
+
+\begin{table}[t]
+\centering\small
+\caption{Variance decomposition of individual scores $y_{ij}$ (REML, coffees with $\ge 2$ graders) and the resulting reliability ceilings.}
+\label{tab:variance}
+\begin{tabular}{lr}
+\toprule
+Component & Share of variance \\
+\midrule
+Coffee $\sigma^2_C$ & \ShareCoffee{} \\
+Grader $\sigma^2_G$ & \ShareGrader{} \\
+Residual $\sigma^2_\varepsilon$ & \ShareResid{} \\
+\midrule
+Reliability of one grader, ICC(1) & \ICCone{} \\
+Reliability of panel mean, ICC($\tilde k = \Khar{}$) & \ICCk{} \\
+Split-half Spearman--Brown (2- and 4-grader panels) & \SBmean{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{../figures/variance_by_attribute.pdf}
+\caption{Share of rating variance due to the coffee (dark) and the grader (light), per attribute. The remainder is residual disagreement.}
+\label{fig:attr}
+\end{figure}
+
+\subsection{Voltammetry recovers about half of the reliable signal}
+
+Table~\ref{tab:models} reports every model under leave-one-product-out validation, and Figure~\ref{fig:models} plots them against the panel ceiling. The constant baseline has $R^2 = \BaselineRtwo{}$. All fifteen voltammetry models do far better, with $R^2$ between 0.36 and 0.45 and every 95\% interval excluding zero. The best is \BestModel{}, with $R^2 = \BestRtwo{}$ [\BestLo{}, \BestHi{}], RMSE \BestRMSE{} and MAE \BestMAE{} points on the 6--9 scale, and correlation $r = \BestR{}$. This is \BestFrac{} of the reliability ceiling. Predictions are well calibrated (slope \BestSlope{}), with the mild shrinkage toward the mean expected from regularized models (Figure~\ref{fig:pred}).
+
+Differences between learners are small next to their uncertainty: the intervals overlap heavily. Two patterns are nevertheless consistent. First, the downsampled sweep beats the hand-built summary descriptors for every learner except LASSO, by up to 0.08, so the curve's shape carries information that peaks and charges miss. Second, flexible learners (SVR, random forest, boosting) gain most on the richer representations, while on summary descriptors the linear models are as good or better. Per-electrode PCA works well with nonlinear learners but is the weakest input for ridge, which suggests the predictive directions are not the high-variance ones. Sparse models (LASSO, elastic net) match ridge, so a moderate number of potentials suffices.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Leave-one-product-out results for panel-mean quality ($n = \NCoffees{}$). The interval is a 95\% bootstrap interval over coffees. The best model is in bold. The panel ceiling is $\mathrm{ICC} = \ICCk{}$.}
+\label{tab:models}
+\begin{tabular}{llcccccc}
+\toprule
+Features & Learner & $R^2$ & 95\% CI & RMSE & MAE & $r$ & Slope \\
+\midrule
+\csname @@input\endcsname tab_models.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.58\linewidth}
+\includegraphics[width=\linewidth]{../figures/model_comparison.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}
+\includegraphics[width=\linewidth]{../figures/pred_vs_obs.pdf}
+\end{minipage}
+\caption{Left: out-of-sample $R^2$ with 95\% bootstrap intervals; the dashed line is the panel reliability ceiling. Right: observed panel means against leave-one-product-out predictions of the best model.}
+\label{fig:models}\label{fig:pred}
+\end{figure}
+
+\subsection{Performance drops when whole producers are held out}
+
+Leave-one-product-out lets a model see other coffees from the same roaster. Holding out one producer at a time (Table~\ref{tab:producer}) lowers $R^2$ for every model tested, by 0.07 for ridge on the downsampled sweep and by 0.21 for SVR on summary descriptors. Part of what the models learn under LOPO is therefore producer-specific: house roast styles, blends, and sourcing that recur across a roaster's coffees. Ridge on the downsampled sweep degrades least, which fits its strong regularization, and still reaches $R^2 = 0.35$ on producers it has never seen.
+
+\begin{table}[t]
+\centering\small
+\caption{Leave-one-product-out (LOPO) versus leave-one-producer-out $R^2$ (\NProducers{} producers).}
+\label{tab:producer}
+\begin{tabular}{lccc}
+\toprule
+Model & LOPO $R^2$ & Producer-out $R^2$ & 95\% CI \\
+\midrule
+\csname @@input\endcsname tab_producer.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Roast and grind explain much of what voltammetry captures}
+
+Roast level and grind size are recorded for \RoastN{} of the coffees. On that subset, a ridge model on roast/grind indicators alone gives $R^2 = \RoastOnly{}$, voltammetry summary descriptors give $\VoltOnly{}$, and the two together give $\RoastBoth{}$. Voltammetry adds nothing measurable once roast and grind are known. Roast chemistry is strongly electroactive: roasting degrades chlorogenic acids and builds melanoidins, both of which change oxidation currents. The instrument plausibly ``sees'' roast style well, and roast style is strongly tied to the panel's scores in this dataset. Two caveats apply: the subset is small, and it is not random (roast is recorded mainly for certain producers). Still, this is the most important qualification of our main result.
+
+\subsection{Individual scores, attributes, and the 7.5 threshold}
+
+\paragraph{Individual scores.} Scoring each of the \IndN{} individual ratings with the out-of-fold panel prediction for its coffee gives $R^2 = \IndRtwo{}$ [\IndLo{}, \IndHi{}], against a coffee-share bound of \CoffeeShare{}. For reference, the in-sample panel mean of the same coffee (an oracle that knows the other graders' scores) reaches \IndOracle{}.
+
+\paragraph{Attributes.} Table~\ref{tab:attr} repeats the summary + ridge model for each attribute. Bitterness ($R^2 = 0.44$) and sweetness (0.41) are the most predictable, and aroma (0.31) the least. This ordering is chemically sensible: bitterness is driven by caffeine and chlorogenic-acid degradation products, which are electroactive in the brew, while aroma depends on volatile compounds that liquid-phase electrochemistry barely measures.
+
+\begin{table}[t]
+\centering\small
+\caption{Per-attribute reliability and predictability. Shares are from the REML model. $R^2$ is summary descriptors + ridge, leave-one-product-out.}
+\label{tab:attr}
+\begin{tabular}{lccccc}
+\toprule
+Attribute & Coffee share & Grader share & ICC($\tilde k$) & $R^2$ & 95\% CI \\
+\midrule
+\csname @@input\endcsname tab_attributes.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Classification.} Thresholding the best model's predictions at 7.5 classifies \ClsAcc{} of coffees correctly (F1 = \ClsFone{} for the ``good'' class, base rate \ClsBase{}). The dataset authors report F1 near 0.89 with tsfresh features and a dedicated classifier \citep{golovinsky2026}. That figure comes from a different pipeline and validation scheme, so the two are not directly comparable, but a model trained directly on the binary label could likely improve on our thresholded regression.
+
+\subsection{Learning curves: more of the same data helps little}
+
+Figure~\ref{fig:lc} shows the learning curve for summary + ridge. Test MAE falls quickly from \LCtestFirst{} at $n = \LCfirstN{}$ to about 0.45 at $n \approx 80$, then levels off. Training MAE rises to meet it, and the train--test gap shrinks from \LCgapFirst{} to \LCgapLast{}. Beyond about 80 coffees, the model is limited by bias, not variance: more coffees of the same kind would help little, and gains must come from richer features or measurements.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{../figures/learning_curve.pdf}
+\caption{Learning curve for summary descriptors + ridge (60 random splits per size).}
+\label{fig:lc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/voltammograms.pdf}
+\caption{Example recordings (five coffees per electrode) over the five sweep cycles. Cu shows a dropout segment in one recording; Ni shows a few flat segments.}
+\label{fig:volt}
+\end{figure}
+
+% =========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Against our proposal.} We anticipated a moderate out-of-sample $R^2$ of about 0.33--0.37, a panel reliability near 0.875, and a small grader effect. The observed values are a little better on all three counts: $R^2$ of 0.36--0.45, ICC of \ICCk{}, and a grader share of \ShareGrader{}. We also expected similar performance across learners, which held. Our prediction that more data would keep improving accuracy did not hold: the learning curve flattens by about 80 coffees.
+
+\paragraph{What the instrument measures.} Domínguez et al.\ \citep{dominguez2014} showed that voltammetry separates coffees by origin and growing conditions. Our results are consistent with that: the signal is strongly tied to how a coffee was produced. The roast check suggests that for quality prediction, much of that signal is roast style. That is not useless, because roast is a large part of quality, but it means the instrument is not yet measuring the finer differences between two coffees of the same roast.
+
+\paragraph{Why the ceiling matters.} Without the panel analysis, $R^2 = 0.45$ could read as either ``half the problem solved'' or ``noisy graders.'' The decomposition rules out the second reading: the panel is reliable (ICC \ICCk{}), so the remaining gap is the instrument's, not the graders'. This is the separation that \citet{cortez2009} could not make, since they treated the median taster score as noise-free.
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Roast confound.} Roast and grind are recorded for only about half the coffees, and that subset is not random, so the roast check is suggestive rather than conclusive.
+\item \emph{Producer structure.} Producer names were parsed from free text, and some coffees share producers we could not identify. Producer-out validation is the more honest estimate for new suppliers.
+\item \emph{Few graders.} With four graders, $\sigma^2_G$ is estimated imprecisely; it is small, however, and the ICC is driven by $\sigma^2_C$ and $\sigma^2_\varepsilon$, which are well determined.
+\item \emph{Recording quality.} A few recordings contain dropout or flat segments (Figure~\ref{fig:volt}). We kept them, which favors robust learners.
+\item \emph{Sample matching.} We matched sensory and voltammetry records by the dataset's \texttt{sample\_id} field, leaving \NCoffees{} coffees with sensory scores and recordings on all four electrodes.
+\item \emph{Tuning.} Tree ensembles used fixed, conservative settings rather than a full search, to keep nested cross-validation affordable.
+\end{itemize}
+
+\paragraph{Next steps.} (i) Add roast as a covariate and ask what voltammetry predicts \emph{within} a roast level. (ii) Learn features directly from the curves (e.g., functional regression or 1-D convolutional models) rather than downsampling. (iii) Add a headspace measurement (electronic nose) to capture aroma, the least predictable attribute. (iv) Use grouped CV by producer as the default for model selection.
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+A certified Q-grader panel is a reliable target: \ShareCoffee{} of its rating variance reflects the coffee, and panel means have reliability \ICCk{}. Against that ceiling, a four-electrode cyclic-voltammetry fingerprint predicts panel quality on unseen coffees with $R^2 \approx 0.40$--$0.45$, about half of what is achievable, consistently across six learners and three feature representations. The result holds partly when whole producers are held out ($R^2$ up to 0.35), but on the coffees where roast and grind are known, those labels alone predict quality as well as the instrument. Cyclic voltammetry is therefore a promising, cheap screen for coarse quality differences, largely driven by roast, but not yet a substitute for the panel's finer judgments.
+
+\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

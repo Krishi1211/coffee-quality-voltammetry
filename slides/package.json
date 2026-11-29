@@ -1,0 +1,6 @@
+{
+  "name": "coffee-voltammetry-slides",
+  "private": true,
+  "description": "Builds coffee_voltammetry.pptx from results/*.json",
+  "dependencies": { "pptxgenjs": "^3.12.0" }
+}

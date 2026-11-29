@@ -1,0 +1,167 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% --- Packages ---
+\usepackage[margin=0.75in,columnsep=0.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+% --- Spacing ---
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{2pt plus 1pt minus 1pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlist{leftmargin=*,itemsep=1pt,topsep=1pt}
+
+\title{\textbf{\Large STA 221 Initial Project Proposal}\\[3pt]
+\textbf{\large Predicting Coffee Quality from Electrochemical Fingerprints}}
+\author{
+\begin{tabular}{cc}
+\textbf{Ashay Katkar} & \textbf{Aryan Madhur Hamine}\\
+\texttt{akatkar@ucdavis.edu} & \texttt{ahamine@ucdavis.edu}\\[6pt]
+\textbf{Urmil Jatin Chandarana} & \textbf{Krishi Prashant Shah}\\
+\texttt{uchandar@ucdavis.edu} & \texttt{krishah@ucdavis.edu}
+\end{tabular}
+}
+\date{}
+
+\begin{document}
+
+\twocolumn[{%
+\maketitle
+\vspace{-24pt}
+\begin{center}\textbf{Abstract}\end{center}
+\vspace{-6pt}
+\begin{quote}
+\small
+Expert sensory panels are the standard for beverage quality evaluation, but they are expensive, slow, and limited by disagreement between raters. We ask whether multi-channel cyclic voltammetry (four working electrodes, 22{,}792 raw current values per sample) can recover certified Q-grader quality scores for commercial coffees in the open Coffee Taste 2025 dataset \cite{golovinsky2026}. We evaluate regularized linear, kernel, and tree-based models under leave-one-product-out cross-validation, and we judge them against the ceiling the panel itself imposes: an intraclass-correlation reliability for the panel mean and a mixed-model variance bound for individual ratings. Learning curves over training sizes $n \in [15, 90]$ will separate model bias from finite-sample variance.
+\end{quote}
+\vspace{10pt}
+}]
+
+% =========================================================================
+\section{Problem, Research Questions, and Motivation}
+% =========================================================================
+
+Quality grading of coffee relies on certified human panels such as Specialty Coffee Association (SCA) Q-graders. Panels are costly to convene, and their scores carry fatigue, scale drift, and rater disagreement. Chemometrics has long tried to replace them with ``electronic tongues'' that predict sensory verdicts from instrumental signals \cite{scampicchio2008}. Two gaps in that literature motivate this project. First, models are usually judged against a perfect score of $R^2 = 1$, although the panel target itself contains rater noise; a model cannot honestly explain more variance than the panel reliably contains. Second, high accuracy is often reported on small laboratory sets or coarse class labels (origin, growing practice) rather than continuous expert quality scores. Whether those results hold for predicting quality on commercial products, where it varies subtly across origin, roast, and grind, is largely untested.
+
+We address four questions:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+    \item \textit{Recoverability:} Can voltammetric signatures recover panel-mean quality of commercial coffees under leave-one-product-out (LOPO) cross-validation?
+    \item \textit{Reliability ceiling:} What ceiling does panel disagreement impose, and how close do chemical models come to it?
+    \item \textit{Individual ratings:} When predicting a single grader's score, how far below the product-variance bound from a mixed-model decomposition do chemical models fall?
+    \item \textit{Dimension reduction:} With $p = 22{,}792 \gg n = 104$, how do interpretable voltammetric summary features compare with within-fold PCA and regularized shrinkage?
+\end{enumerate}
+The answers tell a roaster or buyer whether a cheap instrumental assay can stand in for a panel in routine quality control, and how much of the remaining error is the instrument's fault versus the panel's.
+
+% =========================================================================
+\section{Data and Prediction Targets}
+% =========================================================================
+
+\textbf{Dataset.} We use the open-access Coffee Taste 2025 dataset (Zenodo, v1.1) \cite{golovinsky2026}, which pairs SCA Q-grader cupping scores with cyclic voltammetry on the same brews.
+\begin{itemize}
+    \item \textbf{Sensory:} 1--4 certified SCA Q-graders per session. Each evaluation scores seven attributes on a 6.00--9.00 quality scale (Aroma, Bouquet, Aftertaste, Acidity, Sweetness, Bitterness, Body), plus low/middle/high intensity ratings for Acidity, Sweetness, and Bitterness.
+    \item \textbf{Voltammetry:} Four unmodified working electrodes (Au, Cu, glassy carbon, Ni), scanned from $-2.0$ to $+2.0$\,V vs.\ Ag/AgCl at 50\,mV/s. Of 6 recorded cycles, the first is a blank; we use the remaining 5, giving 5{,}698 current values per electrode and 22{,}792 per sample.
+    \item \textbf{Design factors:} origin, roast level, and grind size, spanning 12 roast and grind combinations.
+    \item \textbf{Analysis set:} 104 coffees with matched sensory and full four-electrode voltammetry (336 evaluations); 8 coffees without voltammetry are excluded (IDs 33, 34, 92, 101, 108--111).
+\end{itemize}
+
+\textbf{Targets.} Let $S_{ija}$ be grader $j$'s score for attribute $a$ on coffee $i$. (1) \textit{Individual grader score:} the mean of the 7 attribute scores, $y_{ij} = \frac{1}{7}\sum_{a=1}^{7} S_{ija}$ ($N = 336$ ratings). (2) \textit{Panel-mean quality:} the average of $y_{ij}$ over the $J_i \in \{1,2,3,4\}$ graders who scored coffee $i$,
+\begin{equation}
+    y_i = \frac{1}{J_i}\sum_{j=1}^{J_i} y_{ij},
+\end{equation}
+with mean 7.32, SD 0.69, and range 6.04--8.56 over the 104 coffees. One coffee has a single grader; it is kept for prediction but excluded from reliability estimation.
+
+% =========================================================================
+\section{Related Work and Assumptions}
+% =========================================================================
+
+\textbf{Paper 1: Cortez et al.\ (2009)} \cite{cortez2009}. The authors predicted taster preference (median of at least three assessors, 0--10 scale) for 6{,}497 Vinho Verde wines from 11 routine physicochemical measurements using SVM, neural networks, and multiple regression. SVM performed best, with a mean absolute deviation of about 0.45. \textit{Explicit assumptions:} the chemistry--preference relationship is stable across samples, and an RBF kernel can capture non-linear interactions without specifying them. \textit{Implicit assumptions:} the median taster score is noise-free ground truth, so the paper cannot say how much of the unexplained variance is model error versus rater noise; and cross-validation folds are treated as independent even though wines from the same producer or batch may share effects.
+
+\textbf{Paper 2: Dom\'{\i}nguez et al.\ (2014)} \cite{dominguez2014}. The authors applied a voltammetric electronic tongue (six graphite-epoxy sensors, bare and modified with Pt and Au nanoparticles, cobalt phthalocyanine, polyaniline, and polypyrrole) directly to 42 Arabica coffees from the main Mexican growing regions, with no sample pretreatment. After blank correction and normalization, LDA and SVM classified growing conditions (organic vs.\ non-organic, altitude) and geographic origin under 3-fold cross-validation with 10 replicates. SVM reached 96.4\% and 97.5\% accuracy, versus 88\% and 87.5\% for LDA. \textit{Explicit assumptions:} voltammetric responses carry distinctive chemical fingerprints of growing conditions and origin, and a kernel classifier can separate them better than a linear one. \textit{Implicit assumptions:} accuracy on 42 samples will carry over to larger and more diverse commercial sets; class labels (origin, practice) are a proxy for the sensory quality buyers care about; and random folds are independent even when samples share a region or producer.
+
+Our design responds directly to these assumptions: we measure panel reliability instead of assuming a noise-free target, predict continuous expert quality instead of origin labels, fit all feature reduction inside each fold, and validate on 104 commercial products.
+
+% =========================================================================
+\section{Planned Methods}
+% =========================================================================
+
+\textbf{Two-way variance model.} Because panel sizes vary across coffees, we model individual ratings with crossed random effects,
+\begin{equation}
+    y_{ij} = \mu + \beta_i + \alpha_j + \epsilon_{ij},
+\end{equation}
+with product effects $\beta_i \sim N(0,\sigma^2_P)$, grader effects $\alpha_j \sim N(0,\sigma^2_G)$, and residual $\epsilon_{ij} \sim N(0,\sigma^2_\epsilon)$, fitted by REML \cite{bates2015}. Equivalently, $\mathbf{y} = \mu\mathbf{1} + \mathbf{P}\boldsymbol{\beta} + \mathbf{J}\boldsymbol{\alpha} + \boldsymbol{\epsilon}$ with $\mathbf{P}$ ($N \times 104$) and $\mathbf{J}$ ($N \times 4$) indicator matrices \cite{searle2017}. REML variance components avoid the order dependence of sequential sums of squares in this unbalanced design.
+
+\textbf{Reliability ceiling (panel mean).} Using the 103 coffees with at least two graders, we estimate the average-measures intraclass correlation \cite{shrout1979,lawless2010}
+\begin{equation}
+    \mathrm{ICC}(\tilde k) = \frac{\sigma^2_P}{\sigma^2_P + (\sigma^2_G + \sigma^2_\epsilon)/\tilde k},
+\end{equation}
+where $\tilde k$ is the harmonic mean panel size. This is the reliability of a panel-mean score and so the ceiling on $R^2$ for predicting $y_i$. As a sensitivity check we report a split-half Spearman--Brown estimate, $R_{\mathrm{SB}} = 2r_{1/2}/(1+r_{1/2})$ \cite{spearman1910,brown1910}, restricted to coffees with an even number of graders so the halves are equal in size.
+
+\textbf{Variance bound (individual ratings).} The product share $\sigma^2_P/(\sigma^2_P + \sigma^2_G + \sigma^2_\epsilon)$ bounds the fraction of individual-rating variance any product-only chemical model can explain. Unlike the raw $R^2$ of an OLS fit with 104 product dummies, it is not inflated by the number of parameters.
+
+\textbf{Features ($p \gg n$).} (i) \textit{Interpretable summaries:} for each electrode and cycle, peak anodic and cathodic current, peak-to-peak span, enclosed charge $Q = \int |I|\,dt$, anodic and cathodic charge, and RMS current, giving 7 descriptors $\times$ 5 cycles $\times$ 4 electrodes $= 140$ features. (ii) \textit{Downsampled sweep:} every 50th potential point of each averaged voltammogram (114 points per electrode, 456 features), keeping the curve shape at coarse resolution. (iii) \textit{Within-fold PCA:} 15 components per electrode (60 features), with loadings estimated only on each fold's training samples to avoid leakage \cite{hastie2009}. Each feature set is passed to the learners below.
+
+\textbf{Models and validation.} All models are evaluated with LOPO cross-validation (104 folds), with tuning done inside each training fold \cite{hastie2009}:
+\begin{itemize}
+    \item \textbf{Ridge regression}, $\hat\beta = (X^\top X + \lambda I)^{-1}X^\top y$, with $y$ centered, columns of $X$ standardized within the training fold, the intercept unpenalized, and $\lambda$ chosen by generalized cross-validation. Ridge suits many highly correlated current features.
+    \item \textbf{LASSO and elastic net}, tuned by inner 5-fold CV, to test whether a sparse set of potentials suffices despite strong collinearity.
+    \item \textbf{Support vector regression} with an RBF kernel, tuned over $C \in \{1, 10, 100\}$ and $\gamma$, following the strong SVM results in both papers above \cite{cortez2009,dominguez2014}.
+    \item \textbf{Random forest and gradient boosting} (shallow trees) to capture threshold effects in compound concentrations.
+\end{itemize}
+
+\textbf{Grouped validation.} Coffees sharing a roast and grind combination may share chemistry, so LOPO alone could leak group effects. We therefore also report leave-one-group-out CV over the 12 roast and grind combinations, and over origin where the metadata allow.
+
+\textbf{Evaluation.} Out-of-fold $R^2$, RMSE, MAE, and Pearson $r$, with 95\% intervals from 2{,}000 product-level bootstrap resamples; calibration slope and intercept of observed on predicted scores; and learning curves over $n_{\mathrm{tr}} \in [15, 90]$ with 60 random splits per size.
+
+% =========================================================================
+\section{Anticipated Results}
+% =========================================================================
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Working estimates to be confirmed in the final analysis (LOPO; 95\% bootstrap intervals). The learner is ridge unless noted. LASSO, elastic net, and gradient boosting will be added in the final report.}
+\label{tab:results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Quantity} & \textbf{Estimate} & \textbf{Bound} \\
+\midrule
+Panel reliability (ICC) & 0.875 & 1.000 \\
+Product / grader var.\ share & 78.5\% / 6.0\% & --- \\
+\midrule
+Summary features ($R^2$) & 0.352 [0.197, 0.470] & 0.875 \\
+Downsampled sweep ($R^2$) & 0.368 [0.211, 0.487] & 0.875 \\
+Within-fold PCA + ridge ($R^2$) & 0.333 [0.170, 0.461] & 0.875 \\
+Summary + SVR, RBF ($R^2$) & 0.335 [0.179, 0.470] & 0.875 \\
+Summary + random forest ($R^2$) & 0.317 [0.148, 0.456] & 0.875 \\
+\midrule
+Individual grader ($R^2$) & 0.276 [0.153, 0.378] & 0.785 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Voltammetry recovers real quality signal.} Voltammetric e-tongues separate coffees by origin and growing conditions with over 96\% accuracy \cite{dominguez2014}, showing the currents carry rich chemical information about coffee \cite{scampicchio2008}. We therefore expect every model to predict panel-mean quality well above chance on unseen coffees, with out-of-sample $R^2 \approx 0.33$--$0.37$ and bootstrap intervals that exclude zero (Table~\ref{tab:results}). This would show that a low-cost instrumental assay captures a substantial, reproducible share of expert quality judgments on commercial products.
+    \item \textbf{The panel is a reliable, high-quality target.} Calibrated Q-graders should agree closely \cite{lawless2010}, so we expect a high panel reliability ($\mathrm{ICC} \approx 0.875$), product effects dominating rating variance (about 78.5\%), and small grader effects (about 6\%). A reliable target means our measured $R^2$ reflects genuine chemistry--sensory signal rather than panel noise, and gives a clear benchmark for improvement.
+    \item \textbf{Individual ratings are also predictable.} We expect chemistry alone to explain about 28\% of the variance in single-grader scores, with intervals excluding zero, showing that the instrument carries information useful even at the level of one taster.
+    \item \textbf{Results are robust across methods.} As in Cortez et al., where several learners performed comparably \cite{cortez2009}, we expect ridge, elastic net, SVR, PCA-based models, and tree ensembles all to reach $R^2 \approx 0.30$--$0.37$. Consistent results across very different algorithms would indicate that the signal is a stable property of the data, and that compact, interpretable summary features perform as well as the full 22{,}792-dimensional signal.
+    \item \textbf{More data will improve accuracy.} We expect the train--test MAE gap to shrink steadily as training size grows from 15 to 90, showing the models are not structurally limited and that larger panels or sample sets would raise accuracy further.
+\end{enumerate}
+
+% =========================================================================
+\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

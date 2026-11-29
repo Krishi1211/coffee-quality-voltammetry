@@ -1,0 +1,197 @@
+sample_id,y,J,grind_roast,producer
+1,7.440476190476191,3,"Filter roast, fine grind",tasty coffee
+2,7.25,4,"Espresso roast, fine grind",tasty coffee
+3,7.080357142857142,4,"Milk drinks roast, fine grind",tasty coffee
+4,6.785714285714286,4,"Espresso roast, fine grind",tasty coffee
+5,7.169642857142858,4,"Espresso roast, fine grind",tasty coffee
+6,7.291071428571429,4,"Espresso roast, fine grind",tasty coffee
+7,7.625,4,"Espresso roast, fine grind",tasty coffee
+8,7.616071428571429,4,"Filter roast, fine grind",tasty coffee
+9,6.857142857142858,4,"Espresso roast, fine grind",tasty coffee
+10,6.991071428571429,4,"Espresso roast, fine grind",tasty coffee
+11,8.142857142857142,4,"Filter roast, fine grind",tasty coffee
+12,7.339285714285714,4,"Espresso roast, medium grind",tasty coffee
+13,7.366071428571429,4,"Espresso roast, fine grind",tasty coffee
+14,7.392857142857143,1,,
+15,8.553571428571427,4,"Filter roast, fine grind",tasty coffee
+16,7.5807142857142855,4,"Espresso roast, fine grind",tasty coffee
+17,8.223214285714285,4,"Filter roast, fine grind",tasty coffee
+18,7.348214285714286,4,"Espresso roast, fine grind",tasty coffee
+19,7.738095238095238,4,"Filter roast, fine grind",tasty coffee
+20,6.723214285714286,4,"Milk drinks roast, fine grind",tasty coffee
+21,8.178571428571429,4,"Filter roast, fine grind",tasty coffee
+22,8.383928571428571,4,"Filter roast, fine grind",tasty coffee
+23,7.258928571428571,4,"Milk drinks roast, fine grind",tasty coffee
+24,8.357142857142858,2,,академия кофе
+25,8.357142857142858,1,,
+26,7.714285714285714,2,,академия кофе
+27,7.910714285714286,4,,академия кофе
+28,7.5,1,,академия кофе
+29,8.428571428571429,3,,академия кофе
+30,7.2976190476190474,3,Medium roast,coffemania.ru
+31,7.690476190476191,3,Medium roast,coffemania.ru
+32,8.345238095238095,3,,welder catherine
+33,7.3809523809523805,3,Espresso roast,welder catherine
+34,8.607142857142856,3,Filter roast,welder catherine
+35,7.488095238095238,3,Espresso roast,welder catherine
+36,8.428571428571429,3,Filter roast,welder catherine
+37,8.488095238095239,3,Filter roast,welder catherine
+38,8.473214285714286,4,Filter roast,welder catherine
+39,8.098214285714286,4,Filter roast,welder catherine
+40,7.330357142857142,4,Milk drinks roast,welder catherine
+41,7.651785714285714,4,Filter roast,welder catherine
+42,7.794642857142858,4,Filter roast,welder catherine
+43,7.741071428571429,4,Filter roast,welder catherine
+44,6.955357142857142,4,"Espresso roast, fine grind",rockets coffee
+45,7.848214285714286,4,"Filter roast, fine grind",rockets coffee
+46,6.866071428571429,4,"Espresso roast, fine grind",rockets coffee
+47,7.7857142857142865,4,"Filter roast, fine grind",rockets coffee
+48,8.202380952380953,3,Filter roast,welder catherine
+49,7.5625,4,Filter roast,welder catherine
+50,7.866071428571428,4,Espresso roast,welder catherine
+51,8.1875,4,Medium roast,coffemania.ru
+52,7.4375,4,Medium roast,coffemania.ru
+53,7.904761904761905,3,"Filter roast, fine grind",rockets coffee
+54,7.75,3,"Filter / Espresso roast, fine grind",rockets coffee
+55,7.559523809523809,3,"Filter roast, fine grind",rockets coffee
+56,7.845238095238095,3,"Filter roast, fine grind",rockets coffee
+57,7.607142857142857,3,"Espresso roast, fine grind",rockets coffee
+58,7.678571428571429,4,"Filter roast, fine grind",rockets coffee
+59,7.607142857142858,4,"Filter roast, fine grind",rockets coffee
+60,8.303571428571429,4,"Filter roast, fine grind",rockets coffee
+61,7.901785714285714,4,Filter roast,welder catherine
+62,7.5,4,"Espresso roast, fine grind",rockets coffee
+63,7.809523809523809,3,Anaerobic processing,чёрная дыра
+64,8.55952380952381,3,Filter roast,welder catherine
+65,7.607142857142857,3,Filter roast,welder catherine
+66,7.30952380952381,3,Filter roast,
+67,7.583333333333333,3,Filter roast,
+68,7.214285714285714,3,Filter roast,
+69,6.928571428571428,3,Medium roast,poetti
+70,6.428571428571428,3,Dark roast,jardin
+71,6.678571428571428,3,Medium roast,poetti
+72,6.892857142857143,3,Medium roast,poetti
+73,6.988095238095238,3,Medium roast,jardin
+74,6.988095238095238,3,Light roast,jardin
+75,6.309523809523809,3,Dark roast,jardin
+76,6.654761904761905,3,Medium roast,jardin
+77,6.083333333333333,3,Medium roast,aroti
+78,6.238095238095238,3,Medium roast,aroti
+79,7.023809523809525,3,,cart noire
+80,6.916666666666667,3,,cart noire
+81,6.25,3,Medium roast,жокей
+82,6.3690476190476195,3,Medium roast,жокей
+83,6.4523809523809526,3,Medium roast,lalibela coffee
+84,6.083333333333333,3,Dark roast,жокей
+85,7.357142857142857,3,Light roast,jardin
+86,6.261904761904762,3,,makbush
+87,6.273809523809523,3,,norr
+88,6.345238095238095,3,Medium roast,elli
+89,7.178571428571428,3,,zerno coffee
+90,6.404761904761905,3,Medium roast,coffeeonn
+91,6.2023809523809526,3,Dark roast,coffeeonn
+92,7.071428571428572,3,Light roast,lavazza
+94,6.035714285714286,3,Medium roast,veronese
+95,7.321428571428571,2,Medium roast,lalibela coffee
+96,6.226190476190477,3,Medium roast,lalibela coffee
+101,6.1190476190476195,3,Medium roast,aroti
+102,6.7976190476190474,3,Medium roast,julius meinl
+103,6.19047619047619,3,Medium roast,giraffe coffee
+104,6.095238095238095,3,Medium roast,regola del the p
+105,6.511904761904762,3,Medium roast,jardin
+106,6.392857142857143,3,Espresso roast,coffee break
+107,7.142857142857142,2,,концепция кофе
+108,6.107142857142858,2,,концепция кофе
+109,7.160714285714286,2,,концепция кофе
+110,6.017857142857142,2,,концепция кофе
+111,7.410714285714286,2,,концепция кофе
+112,7.571428571428571,2,,концепция кофе
+113,6.053571428571429,2,,концепция кофе
+114,7.678571428571429,2,,концепция кофе
+115,7.017857142857142,2,,концепция кофе
+116,7.607142857142858,2,,концепция кофе
+117,7.571428571428571,2,,концепция кофе
+118,7.5892857142857135,2,,концепция кофе
+119,8.375,2,,red heat roasters
+120,7.428571428571429,2,,
+121,6.482142857142858,2,,
+122,6.732142857142857,2,,
+123,6.285714285714286,2,,
+124,6.964285714285714,2,,
+127,6.7142857142857135,2,,
+128,6.696428571428571,2,,
+129,6.214285714285714,2,,
+130,6.205357142857142,2,,
+131,6.625,2,,
+132,6.482142857142858,2,,
+133,6.179285714285714,2,,
+134,6.0,2,,
+135,6.053571428571429,2,,
+136,6.375,2,,
+137,6.946428571428571,2,,
+138,7.160714285714286,2,,
+139,7.232142857142858,2,,
+140,6.535714285714286,2,,
+141,6.053571428571429,2,,
+142,6.089285714285714,2,,
+143,6.0,2,,
+144,6.767857142857142,2,,
+145,6.25,2,,
+146,6.553571428571429,2,,
+147,6.035714285714286,2,,
+148,6.803571428571429,2,,
+149,6.053571428571429,2,,
+150,6.017857142857142,2,,
+151,6.0,2,,
+152,8.571428571428571,2,,
+153,7.642857142857142,2,,
+162,8.089285714285715,2,,
+163,7.785714285714286,2,,
+164,7.375,2,,
+165,7.625,2,,
+166,7.785714285714286,2,,
+167,7.357142857142858,2,,
+169,8.107142857142858,2,,
+170,7.696428571428571,2,,
+171,8.160714285714285,2,,
+172,7.589285714285714,2,,
+173,7.125,2,,
+174,7.321428571428571,2,,
+179,8.232142857142858,2,,
+180,7.267857142857142,2,,
+181,6.267857142857143,2,,
+182,7.732142857142858,2,,
+183,6.910714285714286,2,,
+184,7.464285714285714,2,,
+185,7.875,2,,
+186,7.071428571428571,2,,
+187,7.428571428571429,2,,
+188,7.214285714285714,2,,
+189,7.470238095238095,2,,
+190,8.339285714285715,2,,
+191,7.964285714285714,2,,
+192,7.8392857142857135,2,,
+193,6.696428571428571,2,,
+194,8.589285714285715,2,,
+195,7.375,2,,
+196,6.0,2,,
+197,6.214285714285714,2,,
+198,6.0,2,,
+199,6.25,2,,
+200,6.392857142857142,2,,
+201,6.375,2,,
+202,6.428571428571429,2,,
+203,6.017857142857142,2,,
+204,6.017857142857142,2,,
+205,6.625,2,,
+206,7.232142857142858,2,,
+207,6.339285714285714,2,,
+208,7.089285714285714,2,,
+209,6.25,2,,
+210,6.375,2,,
+212,8.214285714285715,2,,
+213,7.446428571428571,2,,
+214,7.625,2,,
+215,7.732142857142858,2,,
+216,8.267857142857142,2,,
+217,7.392857142857142,2,,
