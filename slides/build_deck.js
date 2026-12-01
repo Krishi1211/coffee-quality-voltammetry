@@ -35,6 +35,25 @@ pres.author = "Katkar, Hamine, Chandarana, Shah";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
+// ---------------------------------------------------------------- four parts, one per presenter
+const PARTS = [
+  { start: 1, n: 1, title: "Problem and data", who: "Ashay Katkar" },
+  { start: 6, n: 2, title: "Methods and the panel ceiling", who: "Aryan Madhur Hamine" },
+  { start: 10, n: 3, title: "Prediction results", who: "Urmil Jatin Chandarana" },
+  { start: 16, n: 4, title: "What the sensor sees, and conclusions", who: "Krishi Prashant Shah" },
+];
+const partOf = (i) => PARTS.filter((q) => q.start <= i).pop();
+let slideIdx = 0;
+const _addSlide = pres.addSlide.bind(pres);
+pres.addSlide = (opts) => {
+  slideIdx += 1;
+  const q = partOf(slideIdx), label = "Part " + q.n + " · " + q.title;
+  if (q.start === slideIdx) pres.addSection({ title: label });
+  const sl = _addSlide(Object.assign({}, opts, { sectionTitle: label }));
+  if (slideIdx > 1) sl.addText(label + "  ·  " + q.who, { x: 0.6, y: 6.98, w: 9, h: 0.32, fontSize: 10, color: C.accent4, margin: 0, isTextBox: true });
+  return sl;
+};
+
 // ---------------------------------------------------------------- layouts
 pres.defineSlideMaster({
   title: "DARK",
@@ -62,7 +81,7 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4 },
 });
 
-const notesOf = (s, t) => s.addNotes(t);
+const notesOf = (s, t) => { const q = partOf(slideIdx); s.addNotes("[Part " + q.n + ", " + q.who + "] " + t); };
 const r3 = (x) => x.toFixed(2);
 const pct = (x) => Math.round(100 * x) + "%";
 
@@ -82,7 +101,6 @@ const chartBase = {
 };
 
 // ---------------------------------------------------------------- 1. title
-pres.addSection({ title: "Intro" });
 let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Intro" });
 s.addText("Predicting Coffee Quality from Electrochemical Fingerprints", { placeholder: "title" });
 s.addText([
@@ -95,22 +113,19 @@ notesOf(s, "Hi everyone. Our project asks whether a cheap electrochemical measur
 
 // ---------------------------------------------------------------- 1b. roadmap
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Intro" });
-s.addText("Roadmap", { placeholder: "title" });
-[["1", "Problem", "Why replace or support a tasting panel?"],
- ["2", "Data", "196 coffees, 4 graders, 4 electrodes"],
- ["3", "Ceiling", "How much of the score is real signal?"],
- ["4", "Models", "Six learners, three feature sets, strict CV"],
- ["5", "Checks", "Roasters, roast level, electrodes, attributes"]].forEach(([n, h, t], i) => {
-  const x = 0.6 + i * 2.46;
-  card(s, x, 2.3, 2.26, 3.0, "road" + n, i === 2 ? C.accent3 : C.background2);
-  const fg = i === 2 ? C.background1 : C.text2;
-  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 2.55, w: 0.75, h: 0.75, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "roadnum" + n });
-  s.addText(n, { x: x + 0.25, y: 2.55, w: 0.75, h: 0.75, fontSize: 24, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true });
-  s.addText(h, { x: x + 0.25, y: 3.5, w: 1.85, h: 0.55, fontSize: 22, bold: true, color: fg, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText(t, { x: x + 0.25, y: 4.1, w: 1.85, h: 1.1, fontSize: 15, color: i === 2 ? C.background1 : C.text1, valign: "top", margin: 0, isTextBox: true });
+s.addText("Four parts, four presenters", { placeholder: "title" });
+PARTS.forEach((q, i) => {
+  const x = 0.6 + i * 3.08, end = i < 3 ? PARTS[i + 1].start - 1 : 20;
+  card(s, x, 1.6, 2.88, 4.0, "part" + q.n, i === 1 ? C.accent3 : C.background2);
+  const dark = i === 1, fg = dark ? C.background1 : C.text2, body = dark ? C.background1 : C.text1;
+  s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.85, w: 0.8, h: 0.8, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "partnum" + q.n });
+  s.addText(String(q.n), { x: x + 0.3, y: 1.85, w: 0.8, h: 0.8, fontSize: 26, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true });
+  s.addText("Slides " + q.start + "–" + end, { x: x + 1.25, y: 1.85, w: 1.5, h: 0.8, fontSize: 13, color: dark ? C.background2 : C.accent6, valign: "middle", margin: 0, isTextBox: true });
+  s.addText(q.title, { x: x + 0.3, y: 2.9, w: 2.35, h: 1.2, fontSize: 21, bold: true, color: fg, fontFace: THEME.headFontFace, valign: "top", margin: 0, isTextBox: true });
+  s.addText(q.who, { x: x + 0.3, y: 4.85, w: 2.35, h: 0.55, fontSize: 15, italic: true, color: body, valign: "bottom", margin: 0, isTextBox: true });
 });
-s.addText("The highlighted step is what sets this project apart: every result is read against the panel's own reliability.", { x: 0.6, y: 5.7, w: 12.1, h: 0.7, fontSize: 17, italic: true, color: C.accent3, isTextBox: true });
-notesOf(s, "Here is the plan for the talk. We motivate the problem, describe the data, then estimate how reliable the tasting panel is. That ceiling is the key idea. Then we compare models and finish with checks that tell us what the instrument is really picking up.");
+s.addText("Part 2 is what sets this project apart: every result is read against the panel's own reliability.", { x: 0.6, y: 5.85, w: 12.1, h: 0.6, fontSize: 17, italic: true, color: C.accent3, isTextBox: true });
+notesOf(s, "The talk has four parts. Ashay covers the problem and the data. Aryan explains the methods and how reliable the tasting panel is, which gives us our ceiling. Urmil presents the prediction results. Krishi closes with what the sensor actually picks up, the limitations, and the takeaways.");
 
 // ---------------------------------------------------------------- 2. problem
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Intro" });
@@ -137,7 +152,6 @@ s.addText("Our twist: judge every model against the panel's own reliability, not
 notesOf(s, "Coffee quality is whatever certified Q-graders say it is. That is expensive. E-tongues are cheap. Prior work usually compares models against a perfect R-squared of 1, but tasters disagree, so we first measure how much they agree. That is our ceiling. These are our four questions.");
 
 // ---------------------------------------------------------------- 3. data
-pres.addSection({ title: "Data and methods" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Data and methods" });
 s.addText("Coffee Taste 2025: grader scores paired with voltammetry", { placeholder: "title" });
 stat(s, 0.6, 1.4, 2.8, String(S.n_coffees), "coffees scored by 4 Q-graders");
@@ -205,7 +219,6 @@ s.addText("Scaling, tuning and PCA are fitted on training folds only. Extra chec
 notesOf(s, "Four steps. First the ceiling: a crossed random-effects model splits rating variance into coffee, grader, and noise; the ICC is how reliable a panel mean is. Then three feature representations, six learners, and leave-one-product-out CV with everything nested. Because coffees from the same roaster share style, we also hold out entire producers.");
 
 // ---------------------------------------------------------------- 6. ceiling
-pres.addSection({ title: "Results" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 s.addText("The tasters agree: the ceiling is high", { placeholder: "title" });
 stat(s, 0.6, 1.5, 3.4, pct(S.shares.coffee), "of rating variance is the coffee");
@@ -437,7 +450,6 @@ s.addText("Individual grader scores: R² = " + M.individual.r2.toFixed(2) + " (b
 notesOf(s, `Bitterness and sweetness are most predictable, aroma least, which makes sense: bitter compounds like caffeine are electroactive in the liquid, but aroma comes from volatiles. A single grader's score is predicted with R-squared ${M.individual.r2.toFixed(2)}. The learning curve flattens around 80 coffees, so more of the same data won't help much; better features or measurements would.`);
 
 // ---------------------------------------------------------------- 9b. limitations
-pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Close" });
 s.addText("Limitations and next steps", { placeholder: "title" });
 [["Limitations", C.background2, C.text2, C.text1, [
