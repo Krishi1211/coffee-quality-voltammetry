@@ -10,6 +10,7 @@ try { ({ applyTheme } = require(process.env.APPLY_THEME || "./apply_theme.js"));
 const S = JSON.parse(fs.readFileSync(ROOT + "/results/sensory.json"));
 const M = JSON.parse(fs.readFileSync(ROOT + "/results/models.json"));
 const E = JSON.parse(fs.readFileSync(ROOT + "/results/extra.json"));
+const lopoBest = Object.entries(JSON.parse(fs.readFileSync(ROOT + "/results/models.json")).lopo).filter(([k]) => k !== "mean_baseline").map(([, v]) => v).sort((a, b) => b.r2 - a.r2)[0];
 const PRED = (() => {
   const L = fs.readFileSync(ROOT + "/results/predictions.csv", "utf8").trim().split("\n");
   const h = L[0].split(","), iy = h.indexOf("y"), ip = h.indexOf("downsampled+gbr");
@@ -35,22 +36,34 @@ pres.author = "Katkar, Hamine, Chandarana, Shah";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
-// ---------------------------------------------------------------- four parts, one per presenter
-const PARTS = [
-  { start: 1, n: 1, title: "Problem and data", who: "Ashay Katkar" },
-  { start: 6, n: 2, title: "Methods and the panel ceiling", who: "Aryan Madhur Hamine" },
-  { start: 10, n: 3, title: "Prediction results", who: "Urmil Jatin Chandarana" },
-  { start: 16, n: 4, title: "What the sensor sees, and conclusions", who: "Krishi Prashant Shah" },
+// ---------------------------------------------------------------- report sections and presenters
+// Slide order follows the course's required report outline (sections 1-9).
+const SECTIONS = [
+  { start: 1, n: "1", title: "Cover page" },
+  { start: 3, n: "2", title: "Abstract" },
+  { start: 4, n: "3", title: "Introduction and motivation" },
+  { start: 5, n: "4", title: "Problem, data and literature" },
+  { start: 7, n: "5", title: "Proposed method" },
+  { start: 9, n: "6", title: "Data analysis" },
+  { start: 18, n: "7", title: "Conclusion and discussion" },
+  { start: 20, n: "8", title: "References" },
+  { start: 21, n: "9", title: "Appendix" },
 ];
-const partOf = (i) => PARTS.filter((q) => q.start <= i).pop();
+const PRESENTERS = [
+  { start: 1, who: "Ashay Katkar" },
+  { start: 7, who: "Aryan Madhur Hamine" },
+  { start: 12, who: "Urmil Jatin Chandarana" },
+  { start: 17, who: "Krishi Prashant Shah" },
+];
+const at = (arr, i) => arr.filter((q) => q.start <= i).pop();
 let slideIdx = 0;
 const _addSlide = pres.addSlide.bind(pres);
 pres.addSlide = (opts) => {
   slideIdx += 1;
-  const q = partOf(slideIdx), label = "Part " + q.n + " · " + q.title;
+  const q = at(SECTIONS, slideIdx), label = q.n + ". " + q.title;
   if (q.start === slideIdx) pres.addSection({ title: label });
   const sl = _addSlide(Object.assign({}, opts, { sectionTitle: label }));
-  if (slideIdx > 1) sl.addText(label + "  ·  " + q.who, { x: 0.6, y: 6.98, w: 9, h: 0.32, fontSize: 10, color: C.accent4, margin: 0, isTextBox: true });
+  if (slideIdx > 1) sl.addText(label + "  ·  " + at(PRESENTERS, slideIdx).who, { x: 0.6, y: 6.98, w: 9, h: 0.32, fontSize: 10, color: C.accent4, margin: 0, isTextBox: true });
   return sl;
 };
 
@@ -81,7 +94,7 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4 },
 });
 
-const notesOf = (s, t) => { const q = partOf(slideIdx); s.addNotes("[Part " + q.n + ", " + q.who + "] " + t); };
+const notesOf = (s, t) => { const q = at(SECTIONS, slideIdx); s.addNotes("[Section " + q.n + ", " + at(PRESENTERS, slideIdx).who + "] " + t); };
 const r3 = (x) => x.toFixed(2);
 const pct = (x) => Math.round(100 * x) + "%";
 
@@ -111,21 +124,33 @@ s.addText([
 ], { placeholder: "body" });
 notesOf(s, "Hi everyone. Our project asks whether a cheap electrochemical measurement can stand in for expert coffee tasters. We'll show how reliable the tasters are, how well the instrument does against that ceiling, and the checks that tell us what the instrument actually picks up.");
 
-// ---------------------------------------------------------------- 1b. roadmap
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Intro" });
-s.addText("Four parts, four presenters", { placeholder: "title" });
-PARTS.forEach((q, i) => {
-  const x = 0.6 + i * 3.08, end = i < 3 ? PARTS[i + 1].start - 1 : 20;
-  card(s, x, 1.6, 2.88, 4.0, "part" + q.n, i === 1 ? C.accent3 : C.background2);
-  const dark = i === 1, fg = dark ? C.background1 : C.text2, body = dark ? C.background1 : C.text1;
-  s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.85, w: 0.8, h: 0.8, fill: { color: C.accent2 }, line: { type: "none" }, objectName: "partnum" + q.n });
-  s.addText(String(q.n), { x: x + 0.3, y: 1.85, w: 0.8, h: 0.8, fontSize: 26, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true });
-  s.addText("Slides " + q.start + "–" + end, { x: x + 1.25, y: 1.85, w: 1.5, h: 0.8, fontSize: 13, color: dark ? C.background2 : C.accent6, valign: "middle", margin: 0, isTextBox: true });
-  s.addText(q.title, { x: x + 0.3, y: 2.9, w: 2.35, h: 1.2, fontSize: 21, bold: true, color: fg, fontFace: THEME.headFontFace, valign: "top", margin: 0, isTextBox: true });
-  s.addText(q.who, { x: x + 0.3, y: 4.85, w: 2.35, h: 0.55, fontSize: 15, italic: true, color: body, valign: "bottom", margin: 0, isTextBox: true });
+// ---------------------------------------------------------------- 1b. team and contributions
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Group members and contributions", { placeholder: "title" });
+[["Ashay Katkar", "akatkar@ucdavis.edu", ["Literature review", "Data acquisition and cleaning", "Introduction and data sections"]],
+ ["Aryan Madhur Hamine", "ahamine@ucdavis.edu", ["Mixed-model reliability analysis", "Feature engineering", "Methods section"]],
+ ["Urmil Jatin Chandarana", "uchandar@ucdavis.edu", ["Model training and cross-validation", "Bootstrap intervals", "Results section"]],
+ ["Krishi Prashant Shah", "krishah@ucdavis.edu", ["Project lead and integration", "Robustness checks and figures", "Report, slides and code repository"]]].forEach(([nm, em, items], i) => {
+  const x = 0.6 + i * 3.08;
+  card(s, x, 1.5, 2.88, 4.9, "member" + i, i === 3 ? C.accent3 : C.background2);
+  const fg = i === 3 ? C.background1 : C.text2, body = i === 3 ? C.background1 : C.text1;
+  s.addText(nm, { x: x + 0.3, y: 1.75, w: 2.35, h: 0.95, fontSize: 20, bold: true, color: fg, fontFace: THEME.headFontFace, valign: "top", margin: 0, isTextBox: true });
+  s.addText(em, { x: x + 0.3, y: 2.7, w: 2.4, h: 0.35, fontSize: 12, color: i === 3 ? C.background2 : C.accent6, margin: 0, isTextBox: true });
+  s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })),
+    { x: x + 0.3, y: 3.3, w: 2.4, h: 2.9, fontSize: 15, color: body, paraSpaceAfter: 10, valign: "top", margin: 0, isTextBox: true });
 });
-s.addText("Part 2 is what sets this project apart: every result is read against the panel's own reliability.", { x: 0.6, y: 5.85, w: 12.1, h: 0.6, fontSize: 17, italic: true, color: C.accent3, isTextBox: true });
-notesOf(s, "The talk has four parts. Ashay covers the problem and the data. Aryan explains the methods and how reliable the tasting panel is, which gives us our ceiling. Urmil presents the prediction results. Krishi closes with what the sensor actually picks up, the limitations, and the takeaways.");
+notesOf(s, "Our four group members and what each of us worked on.");
+
+// ---------------------------------------------------------------- 1c. abstract
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Abstract", { placeholder: "title" });
+s.addText("Coffee quality is defined by trained tasting panels, which are slow and costly. We ask whether a four-electrode cyclic-voltammetry \u201celectronic tongue\u201d can predict the quality scores certified Q-graders give, using the public Coffee Taste 2025 dataset (196 coffees, 525 cupping sheets, 167 with voltammetry). We first fit a crossed random-effects model to measure how reliable the panel itself is, which caps the achievable R\u00b2. We then compare six regularized and tree-based learners on three representations of the voltammograms under leave-one-product-out and leave-one-producer-out cross-validation, with all preprocessing nested in the folds. The panel is highly reliable (ICC " + r3(S.icc_k) + "). Voltammetry predicts unseen coffees with R\u00b2 up to " + r3(lopoBest.r2) + ", about half of that ceiling, but much of the signal reflects roast and roaster style.",
+  { x: 0.6, y: 1.4, w: 8.0, h: 5.4, fontSize: 16, color: C.text1, valign: "top", isTextBox: true, paraSpaceAfter: 6 });
+card(s, 9.0, 1.45, 3.7, 5.3, "abs");
+stat(s, 9.3, 1.6, 3.2, r3(S.icc_k), "panel reliability (the ceiling)", C.accent3);
+stat(s, 9.3, 3.3, 3.2, r3(lopoBest.r2), "best out-of-sample R\u00b2");
+stat(s, 9.3, 5.0, 3.2, M.roast_check.roast_only.r2.toFixed(2), "R\u00b2 from roast and grind alone", C.accent2);
+notesOf(s, "In one paragraph: the tasters are reliable, the sensor gets about half of the way to them, and a lot of what it sees is roast style.");
 
 // ---------------------------------------------------------------- 2. problem
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Intro" });
@@ -161,13 +186,6 @@ stat(s, 9.3, 1.4, 3.4, "22,792", "current values per coffee (4 × 5,698)");
 s.addImage({ path: ROOT + "/figures/voltammograms.png", x: 0.6, y: 3.35, w: 12.1, h: 2.86, altText: "Example voltammograms for Au, Cu, glassy carbon and Ni electrodes over five sweep cycles" });
 s.addText("Cyclic voltammetry, −2 to +2 V at 50 mV/s, 5 cycles, electrodes Au · Cu · glassy carbon · Ni. Target: mean of the 7 attribute scores (panel mean 7.17, SD 0.74). Golovinsky et al., Zenodo 2026.", { x: 0.6, y: 6.3, w: 11.6, h: 0.55, fontSize: 12, color: C.accent6, isTextBox: true });
 notesOf(s, "The data are on Zenodo. 196 coffees, 525 cupping sheets from 4 graders; each grader scores 7 attributes on 6 to 9 and we average them. Each coffee was also measured on 4 electrodes, 5 voltage sweeps each, giving almost 23 thousand current values. 167 coffees have both. That is p much larger than n.");
-
-// ---------------------------------------------------------------- 3b. panel scores
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Data and methods" });
-s.addText("What the panel scores look like", { placeholder: "title" });
-s.addImage({ path: ROOT + "/figures/sensory_overview.png", x: 0.6, y: 1.35, w: 12.1, h: 4.57, altText: "Distribution of panel-mean quality and boxplots of scores by grader" });
-s.addText("Panel means spread from 6.0 to 8.6 (SD 0.74), wide enough to predict. G4 scores a little higher, but grader leniency is only 3% of the variance.", { x: 0.6, y: 6.1, w: 12.1, h: 0.7, fontSize: 17, italic: true, color: C.accent3, isTextBox: true });
-notesOf(s, "Before modelling, here is the target. On the left, the panel-mean quality of each coffee: a good spread across the scale, so there is something to predict. On the right, each grader's scores: G4 is a bit more generous and less spread out, but overall grader leniency turns out to be only about 3 percent of the variance.");
 
 // ---------------------------------------------------------------- 4. related work
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Data and methods" });
@@ -218,6 +236,59 @@ steps.forEach(([n, h, t], i) => {
 s.addText("Scaling, tuning and PCA are fitted on training folds only. Extra checks: roast/grind-only model, individual scores, per-attribute models, learning curves.", { x: 0.6, y: 5.0, w: 12.1, h: 0.8, fontSize: 16, italic: true, color: C.accent3, isTextBox: true });
 notesOf(s, "Four steps. First the ceiling: a crossed random-effects model splits rating variance into coffee, grader, and noise; the ICC is how reliable a panel mean is. Then three feature representations, six learners, and leave-one-product-out CV with everything nested. Because coffees from the same roaster share style, we also hold out entire producers.");
 
+// ---------------------------------------------------------------- 5b. assumptions and innovation
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Assumptions and methodological innovation", { placeholder: "title" });
+[["(ii) Maintained assumptions", C.background2, C.text2, C.text1, [
+   "Coffee and grader effects are additive, normal and independent (crossed random effects)",
+   "Grader leniency is constant across coffees; residuals are exchangeable",
+   "Replicate voltammograms of a coffee measure the same chemistry, so we average them",
+   "Coffees are exchangeable within producer; producer-out CV tests this"]],
+ ["(iii) What is new", C.accent3, C.background1, C.background1, [
+   "Benchmark every model against the panel's own reliability (ICC), not against R\u00b2 = 1",
+   "Two independent reliability estimates: REML ICC and split-half Spearman\u2013Brown",
+   "All scaling, tuning and PCA nested inside each CV fold, so no leakage",
+   "Leave-one-producer-out CV and a roast-only check to see what the sensor really detects"]]].forEach(([h, fill, hc, tc, items], i) => {
+  const x = 0.6 + i * 6.15;
+  card(s, x, 1.45, 5.95, 5.25, "assm" + i, fill);
+  s.addText(h, { x: x + 0.35, y: 1.7, w: 5.3, h: 0.6, fontSize: 22, bold: true, color: hc, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
+  s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })),
+    { x: x + 0.35, y: 2.45, w: 5.3, h: 4.0, fontSize: 16, color: tc, paraSpaceAfter: 12, valign: "top", margin: 0, isTextBox: true });
+});
+notesOf(s, "The assumptions we maintain: additive coffee and grader effects, constant grader leniency, and replicate measurements of the same chemistry. Our main methodological contribution is to measure the panel's own reliability and judge every model against that ceiling, with strictly nested cross-validation and producer-level hold-outs.");
+
+// ---------------------------------------------------------------- 3b. panel scores
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Data and methods" });
+s.addText("What the panel scores look like", { placeholder: "title" });
+s.addImage({ path: ROOT + "/figures/sensory_overview.png", x: 0.6, y: 1.35, w: 12.1, h: 4.57, altText: "Distribution of panel-mean quality and boxplots of scores by grader" });
+s.addText("Panel means spread from 6.0 to 8.6 (SD 0.74), wide enough to predict. G4 scores a little higher, but grader leniency is only 3% of the variance.", { x: 0.6, y: 6.1, w: 12.1, h: 0.7, fontSize: 17, italic: true, color: C.accent3, isTextBox: true });
+notesOf(s, "Before modelling, here is the target. On the left, the panel-mean quality of each coffee: a good spread across the scale, so there is something to predict. On the right, each grader's scores: G4 is a bit more generous and less spread out, but overall grader leniency turns out to be only about 3 percent of the variance.");
+
+// ---------------------------------------------------------------- 7c. curves differ
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
+s.addText("Where good and average coffees differ", { placeholder: "title" });
+s.addImage({ path: ROOT + "/figures/mean_curves_by_quality.png", x: 0.6, y: 1.3, w: 12.1, h: 4.64, altText: "Mean cycle-3 voltammograms for coffees above and below 7.5, with their difference and a 95% band" });
+s.addText("Top: mean sweep (cycle 3) for coffees above vs at or below 7.5. Bottom: the difference with a 95% band. The gap sits in specific potential windows, so the curves carry quality information.", { x: 0.6, y: 6.05, w: 12.1, h: 0.8, fontSize: 16, italic: true, color: C.accent3, isTextBox: true });
+notesOf(s, "To see what the instrument detects, we averaged the third sweep for high-quality coffees and for the rest. The top row overlays the two means for each electrode; the bottom row shows the difference with a 95 percent band. Where the band leaves zero, the currents really differ. Those windows are where oxidizable compounds such as chlorogenic acids and caffeine react.");
+
+// ---------------------------------------------------------------- 7e. roast
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
+s.addText("Roast style drives the panel score", { placeholder: "title" });
+{
+  const RQ = E.roast_quality, cap = (w) => w[0].toUpperCase() + w.slice(1);
+  s.addChart(pres.charts.BAR, [{ name: "Mean quality", labels: RQ.roast.map((r, i) => cap(r) + " (n=" + RQ.size[i] + ")"), values: RQ.mean.map((v) => +v.toFixed(2)) }],
+    Object.assign({}, chartBase, {
+      x: 0.6, y: 1.35, w: 7.6, h: 5.4, barDir: "bar", chartColors: [HEX.accent1], showLegend: false,
+      valAxisMinVal: 5.5, valAxisMaxVal: 8.5, valAxisLabelFormatCode: "0.0", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", catAxisLabelFontSize: 13,
+      showTitle: true, title: "Mean panel quality by roast label in the product name", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
+    }));
+  const lo = RQ.mean[0], hi = RQ.mean[RQ.mean.length - 1];
+  card(s, 8.6, 1.45, 4.1, 2.4, "gap");
+  stat(s, 8.9, 1.6, 3.6, (hi - lo).toFixed(1) + " pts", "gap between filter and dark roasts, on a 6–9 scale");
+  s.addText("Roasting reshapes the electroactive compounds (chlorogenic acids break down, melanoidins form), so the instrument sees roast clearly. The main results test how much the sensor adds beyond roast.", { x: 8.6, y: 4.1, w: 4.1, h: 2.6, fontSize: 15, color: C.text1, valign: "top", isTextBox: true });
+  notesOf(s, `Graders clearly prefer lighter, filter-style roasts: filter coffees average ${hi.toFixed(2)} and dark roasts ${lo.toFixed(2)}. These groups are small, so treat them as descriptive. Roasting also changes the chemistry the electrodes detect, which is why our main results include a roast-only check.`);
+}
+
 // ---------------------------------------------------------------- 6. ceiling
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 s.addText("The tasters agree: the ceiling is high", { placeholder: "title" });
@@ -235,33 +306,6 @@ s.addChart(pres.charts.BAR, [
   valAxisMinVal: 0, valAxisMaxVal: 1, valAxisLabelFormatCode: "0%",
 }));
 notesOf(s, `Result one. 78 percent of the variance in individual scores is the coffee, only 3 percent is which grader you got, the rest is noise. With about 2.5 graders per coffee, the panel mean has reliability 0.90 (split-half check: ${r3(S.split_half_sb.mean)}). So a perfect instrument could explain about 90 percent. Every attribute is reliable; aroma is the noisiest.`);
-
-// ---------------------------------------------------------------- 6b. panel size
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("More graders per coffee, more reliable scores", { placeholder: "title" });
-{
-  const ks = [1, 2, 3, 4, 5, 6, 8], i1 = S.icc_1;
-  s.addChart(pres.charts.LINE, [{ name: "Reliability of panel mean", labels: ks.map(String), values: ks.map((k) => +(k * i1 / (1 + (k - 1) * i1)).toFixed(3)) }],
-    Object.assign({}, chartBase, {
-      x: 0.6, y: 1.35, w: 6.6, h: 5.4, chartColors: [HEX.accent1], lineSize: 3, lineDataSymbolSize: 9, showLegend: false,
-      valAxisMinVal: 0.7, valAxisMaxVal: 1, valAxisLabelFormatCode: "0.00", showValue: true, dataLabelPosition: "t", dataLabelFormatCode: "0.00",
-      showCatAxisTitle: true, catAxisTitle: "Graders per coffee", catAxisTitleFontSize: 12, catAxisTitleColor: "4A2E21",
-      showTitle: true, title: "Spearman–Brown: ICC(k) = k·ICC(1) / (1 + (k−1)·ICC(1))", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
-    }));
-  const pc = S.panel_size_counts, pk2 = Object.keys(pc);
-  s.addChart(pres.charts.DOUGHNUT, [{ name: "Coffees", labels: pk2.map((k) => k + (k === "1" ? " grader" : " graders")), values: pk2.map((k) => pc[k]) }],
-    Object.assign({}, chartBase, {
-      x: 7.5, y: 1.35, w: 5.2, h: 3.4, holeSize: 55, chartColors: [HEX.accent4, HEX.accent5, HEX.accent2, HEX.accent1],
-      showLegend: true, legendPos: "r", legendFontFace: "+mn-lt", legendFontSize: 12, showValue: true, showPercent: false, dataLabelColor: "FFFFFF",
-      showTitle: true, title: "Coffees by panel size", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
-    }));
-  card(s, 7.5, 4.95, 5.2, 1.8, "sbcard");
-  s.addText([
-    { text: "One grader: " + r3(i1) + ".  Our panels (k̃ = " + S.harmonic_mean_panel_size.toFixed(1) + "): " + r3(S.icc_k) + ".", options: { breakLine: true } },
-    { text: "Split-half check on " + S.split_half_sb.n_coffees + " coffees: " + r3(S.split_half_sb.mean) + "." },
-  ], { x: 7.75, y: 5.1, w: 4.8, h: 1.5, fontSize: 15, color: C.text1, valign: "middle", margin: 0, isTextBox: true, paraSpaceAfter: 6 });
-  notesOf(s, `A single grader's score has reliability ${r3(i1)}. Averaging graders raises it along the Spearman-Brown curve. Most of our coffees have two or three graders, harmonic mean ${S.harmonic_mean_panel_size.toFixed(1)}, which gives ${r3(S.icc_k)}. An independent split-half check on the ${S.split_half_sb.n_coffees} coffees with even panels gives ${r3(S.split_half_sb.mean)}, so the ceiling is solid. Adding a fifth or sixth grader would gain little.`);
-}
 
 // ---------------------------------------------------------------- 7. models
 const lopo = Object.entries(M.lopo).filter(([k]) => k !== "mean_baseline").sort((a, b) => b[1].r2 - a[1].r2);
@@ -288,38 +332,6 @@ s.addText([
   { text: "MAE " + best[1].mae.toFixed(2) + " points on the 6–9 scale; calibration slope " + best[1].calib_slope.toFixed(2), options: { bullet: true } },
 ], { x: 9.0, y: 4.3, w: 3.7, h: 2.5, fontSize: 15, color: C.text1, paraSpaceAfter: 8, valign: "top", isTextBox: true });
 notesOf(s, `Result two. Every model beats the baseline, with R-squared between 0.36 and 0.45. Best is gradient boosting on the downsampled sweep at ${r3(best[1].r2)}, about half of the 0.90 ceiling, with an average error under half a point. Learners differ less than their confidence intervals, so the limit is the information in the signal, not the algorithm. The full curve beats hand-made peak features.`);
-
-// ---------------------------------------------------------------- 7a. uncertainty
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("Confidence intervals overlap: the learner matters little", { placeholder: "title" });
-s.addImage({ path: ROOT + "/figures/model_comparison.png", x: 0.6, y: 1.3, w: 8.2, h: 5.3, altText: "Out-of-sample R-squared with bootstrap 95% intervals for every model, against the panel ceiling" });
-card(s, 9.1, 1.45, 3.6, 5.1, "uncert");
-s.addText([
-  { text: "Bootstrap 95% CIs (B = 2000) for all 15 models.", options: { bullet: true, breakLine: true } },
-  { text: "Every interval overlaps the best model's.", options: { bullet: true, breakLine: true } },
-  { text: "Dashed line: the panel ceiling (" + r3(S.icc_k) + "). The gap to it is far larger than the gap between models.", options: { bullet: true } },
-], { x: 9.35, y: 1.7, w: 3.15, h: 4.7, fontSize: 16, color: C.text1, paraSpaceAfter: 14, valign: "top", margin: 0, isTextBox: true });
-notesOf(s, "This figure adds uncertainty to the previous chart. Each bar has a bootstrap 95 percent interval from resampling coffees. They all overlap, so we cannot claim one learner is truly better. The distance to the dashed ceiling is much bigger than any difference between models: better measurements would help more than a fancier algorithm.");
-
-// ---------------------------------------------------------------- 7a2. feature sets
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("The full curve beats hand-made features", { placeholder: "title" });
-{
-  const fs3 = [["summary", "Summary (140)"], ["downsampled", "Downsampled (456)"], ["pca", "PCA (60)"]];
-  const ls = [["ridge", "Ridge"], ["svr", "SVR"], ["rf", "Random forest"], ["gbr", "Boosting"]];
-  s.addChart(pres.charts.BAR, fs3.map(([f, fn]) => ({ name: fn, labels: ls.map(([, n]) => n), values: ls.map(([l]) => M.lopo[f + "+" + l] ? +M.lopo[f + "+" + l].r2.toFixed(2) : null) })),
-    Object.assign({}, chartBase, {
-      x: 0.6, y: 1.35, w: 8.2, h: 5.4, barDir: "col", chartColors: [HEX.accent5, HEX.accent1, HEX.accent3], showLegend: true, legendPos: "b",
-      legendFontFace: "+mn-lt", legendFontSize: 12, valAxisMinVal: 0, valAxisMaxVal: 0.5, valAxisLabelFormatCode: "0.0",
-      showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", catAxisLabelFontSize: 13,
-      showTitle: true, title: "LOPO R² by feature set and learner (no PCA + boosting fit)", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
-    }));
-  const best = (f) => Math.max(...Object.entries(M.lopo).filter(([k]) => k.startsWith(f + "+")).map(([, v]) => v.r2));
-  stat(s, 9.2, 1.5, 3.5, r3(best("downsampled")), "best with the downsampled sweep (456 points)");
-  stat(s, 9.2, 3.25, 3.5, r3(best("summary")), "best with 140 peak and area summaries", C.accent2);
-  stat(s, 9.2, 5.0, 3.5, r3(best("pca")), "best with per-electrode PCA", C.accent3);
-  notesOf(s, `Here we compare the three representations of the curves. Keeping the downsampled sweep gives the best result, ${r3(best("downsampled"))}, ahead of our hand-made peak summaries at ${r3(best("summary"))} and PCA at ${r3(best("pca"))}. So useful information sits in the shape of the curve that simple peak descriptors miss. Regularization lets us use 456 features with only 167 coffees.`);
-}
 
 // ---------------------------------------------------------------- 7b. predictions
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
@@ -358,13 +370,6 @@ s.addText("Predictions track the panel", { placeholder: "title" });
   notesOf(s, `Here are the out-of-fold predictions of the best model against the panel. Points follow the diagonal with correlation ${rr.toFixed(2)}, though extremes are pulled toward the middle, which is typical of regularized models. If we use the model as a screen for coffees above 7.5, it gets ${pct(acc)} right, with ${cf.tp} hits and ${cf.fp} false alarms.`);
 }
 
-// ---------------------------------------------------------------- 7c. curves differ
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("Where good and average coffees differ", { placeholder: "title" });
-s.addImage({ path: ROOT + "/figures/mean_curves_by_quality.png", x: 0.6, y: 1.3, w: 12.1, h: 4.64, altText: "Mean cycle-3 voltammograms for coffees above and below 7.5, with their difference and a 95% band" });
-s.addText("Top: mean sweep (cycle 3) for coffees above vs at or below 7.5. Bottom: the difference with a 95% band. The gap sits in specific potential windows, which is what the models pick up.", { x: 0.6, y: 6.05, w: 12.1, h: 0.8, fontSize: 16, italic: true, color: C.accent3, isTextBox: true });
-notesOf(s, "To see what the instrument detects, we averaged the third sweep for high-quality coffees and for the rest. The top row overlays the two means for each electrode; the bottom row shows the difference with a 95 percent band. Where the band leaves zero, the currents really differ. Those windows are where oxidizable compounds such as chlorogenic acids and caffeine react.");
-
 // ---------------------------------------------------------------- 7d. electrodes
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 s.addText("Every electrode helps, together they help most", { placeholder: "title" });
@@ -384,24 +389,6 @@ s.addText("Every electrode helps, together they help most", { placeholder: "titl
     { text: "Combining all four lifts R² to " + r3(allR) + ": the electrodes see different chemistry.", options: { bullet: true } },
   ], { x: 8.9, y: 1.7, w: 3.6, h: 4.8, fontSize: 16, color: C.text1, paraSpaceAfter: 14, valign: "top", margin: 0, isTextBox: true });
   notesOf(s, `Which electrode matters? Fitting the same model on one electrode at a time, copper gives ${r3(PE.cu.only_r2)}, gold ${r3(PE.au.only_r2)}, glassy carbon ${r3(PE.gc.only_r2)}, and nickel only ${r3(PE.ni.only_r2)}. All four together reach ${r3(allR)}, more than any single one, so the electrodes respond to different compounds. That is the point of a multi-electrode tongue.`);
-}
-
-// ---------------------------------------------------------------- 7e. roast
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("Roast style drives the panel score", { placeholder: "title" });
-{
-  const RQ = E.roast_quality, cap = (w) => w[0].toUpperCase() + w.slice(1);
-  s.addChart(pres.charts.BAR, [{ name: "Mean quality", labels: RQ.roast.map((r, i) => cap(r) + " (n=" + RQ.size[i] + ")"), values: RQ.mean.map((v) => +v.toFixed(2)) }],
-    Object.assign({}, chartBase, {
-      x: 0.6, y: 1.35, w: 7.6, h: 5.4, barDir: "bar", chartColors: [HEX.accent1], showLegend: false,
-      valAxisMinVal: 5.5, valAxisMaxVal: 8.5, valAxisLabelFormatCode: "0.0", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", catAxisLabelFontSize: 13,
-      showTitle: true, title: "Mean panel quality by roast label in the product name", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
-    }));
-  const lo = RQ.mean[0], hi = RQ.mean[RQ.mean.length - 1];
-  card(s, 8.6, 1.45, 4.1, 2.4, "gap");
-  stat(s, 8.9, 1.6, 3.6, (hi - lo).toFixed(1) + " pts", "gap between filter and dark roasts, on a 6–9 scale");
-  s.addText("Roasting reshapes the electroactive compounds (chlorogenic acids break down, melanoidins form), so the instrument sees roast clearly. That is why the next slide checks how much it adds beyond roast.", { x: 8.6, y: 4.1, w: 4.1, h: 2.6, fontSize: 15, color: C.text1, valign: "top", isTextBox: true });
-  notesOf(s, `Graders clearly prefer lighter, filter-style roasts: filter coffees average ${hi.toFixed(2)} and dark roasts ${lo.toFixed(2)}. These groups are small, so treat them as descriptive. Roasting also changes the chemistry the electrodes detect, which sets up the check on the next slide.`);
 }
 
 // ---------------------------------------------------------------- 8. checks
@@ -450,8 +437,8 @@ s.addText("Individual grader scores: R² = " + M.individual.r2.toFixed(2) + " (b
 notesOf(s, `Bitterness and sweetness are most predictable, aroma least, which makes sense: bitter compounds like caffeine are electroactive in the liquid, but aroma comes from volatiles. A single grader's score is predicted with R-squared ${M.individual.r2.toFixed(2)}. The learning curve flattens around 80 coffees, so more of the same data won't help much; better features or measurements would.`);
 
 // ---------------------------------------------------------------- 9b. limitations
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Close" });
-s.addText("Limitations and next steps", { placeholder: "title" });
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Discussion: limitations and next steps", { placeholder: "title" });
 [["Limitations", C.background2, C.text2, C.text1, [
    "167 coffees from 25 producers; producer-out R² drops to " + M.producer_cv["summary+svr"].r2.toFixed(2) + "–" + M.producer_cv["downsampled+ridge"].r2.toFixed(2),
    "Roast and grind known for only " + rc.n + " coffees, parsed from product names",
@@ -472,7 +459,7 @@ notesOf(s, "To be upfront about limits: the sample is modest and grouped by prod
 
 // ---------------------------------------------------------------- 10. takeaways
 s = pres.addSlide({ masterName: "DARKLIST", sectionTitle: "Close" });
-s.addText("Takeaways", { placeholder: "title" });
+s.addText("Conclusion", { placeholder: "title" });
 s.addText([
   { text: "Q-grader panels are reliable (ICC " + r3(S.icc_k) + "), so the gap to the ceiling is the instrument's, not the tasters'.", options: { bullet: true, breakLine: true } },
   { text: "Voltammetry predicts unseen coffees with R² ≈ 0.40–0.45, about half the achievable signal, across all six learners.", options: { bullet: true, breakLine: true } },
@@ -480,6 +467,82 @@ s.addText([
 ], { placeholder: "body" });
 s.addText("Questions?  ·  Code and data: see repository", { x: 0.8, y: 6.5, w: 11.7, h: 0.5, fontSize: 16, color: C.accent4, isTextBox: true });
 notesOf(s, "To wrap up: the panel is reliable, so we know what good looks like. The e-tongue gets about half of the way there, consistently across methods. But a lot of what it sees is roast and roaster style, so it is a promising cheap screen for coarse quality, not yet a replacement for the panel. Thanks, happy to take questions.");
+
+// ---------------------------------------------------------------- 8. references
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("References", { placeholder: "title" });
+s.addText([
+  "Golovinsky et al. (2026). Electrochemical profiles of coffee drink samples (Coffee Taste 2025 dataset), v1.1. Zenodo. doi:10.5281/zenodo.20840464",
+  "Cortez, P., Cerdeira, A., Almeida, F., Matos, T., Reis, J. (2009). Modeling wine preferences by data mining from physicochemical properties. Decision Support Systems 47(4). doi:10.1016/j.dss.2009.05.016",
+  "Dom\u00ednguez, R. B., Moreno-Bar\u00f3n, L., Mu\u00f1oz, R., Guti\u00e9rrez, J. M. (2014). Voltammetric electronic tongue and support vector machines for identification of selected features in Mexican coffee. Sensors 14(9). doi:10.3390/s140917770",
+  "Scampicchio, M., et al. (2008). Amperometric electronic tongue for food analysis. Microchimica Acta 163. doi:10.1007/s00604-008-0915-8",
+  "Shrout, P. E., Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. Psychological Bulletin 86(2). doi:10.1037/0033-2909.86.2.420",
+  "Spearman, C. (1910); Brown, W. (1910). British Journal of Psychology 3(3). doi:10.1111/j.2044-8295.1910.tb00206.x, tb00207.x",
+  "Hastie, T., Tibshirani, R., Friedman, J. (2009). The Elements of Statistical Learning, 2nd ed. Springer. doi:10.1007/978-0-387-84858-7",
+  "Lawless, H. T., Heymann, H. (2010). Sensory Evaluation of Food, 2nd ed. Springer. doi:10.1007/978-1-4419-6488-5",
+].map((r, j, a) => ({ text: r, options: { breakLine: j < a.length - 1 } })),
+  { x: 0.6, y: 1.35, w: 12.1, h: 5.5, fontSize: 13, color: C.text1, paraSpaceAfter: 9, valign: "top", isTextBox: true });
+notesOf(s, "Our main references: the dataset, the two papers we build on, the reliability literature, and standard texts for the learning methods.");
+
+// ---------------------------------------------------------------- 6b. panel size
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Appendix A: More graders, more reliable scores", { placeholder: "title" });
+{
+  const ks = [1, 2, 3, 4, 5, 6, 8], i1 = S.icc_1;
+  s.addChart(pres.charts.LINE, [{ name: "Reliability of panel mean", labels: ks.map(String), values: ks.map((k) => +(k * i1 / (1 + (k - 1) * i1)).toFixed(3)) }],
+    Object.assign({}, chartBase, {
+      x: 0.6, y: 1.35, w: 6.6, h: 5.4, chartColors: [HEX.accent1], lineSize: 3, lineDataSymbolSize: 9, showLegend: false,
+      valAxisMinVal: 0.7, valAxisMaxVal: 1, valAxisLabelFormatCode: "0.00", showValue: true, dataLabelPosition: "t", dataLabelFormatCode: "0.00",
+      showCatAxisTitle: true, catAxisTitle: "Graders per coffee", catAxisTitleFontSize: 12, catAxisTitleColor: "4A2E21",
+      showTitle: true, title: "Spearman–Brown: ICC(k) = k·ICC(1) / (1 + (k−1)·ICC(1))", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
+    }));
+  const pc = S.panel_size_counts, pk2 = Object.keys(pc);
+  s.addChart(pres.charts.DOUGHNUT, [{ name: "Coffees", labels: pk2.map((k) => k + (k === "1" ? " grader" : " graders")), values: pk2.map((k) => pc[k]) }],
+    Object.assign({}, chartBase, {
+      x: 7.5, y: 1.35, w: 5.2, h: 3.4, holeSize: 55, chartColors: [HEX.accent4, HEX.accent5, HEX.accent2, HEX.accent1],
+      showLegend: true, legendPos: "r", legendFontFace: "+mn-lt", legendFontSize: 12, showValue: true, showPercent: false, dataLabelColor: "FFFFFF",
+      showTitle: true, title: "Coffees by panel size", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
+    }));
+  card(s, 7.5, 4.95, 5.2, 1.8, "sbcard");
+  s.addText([
+    { text: "One grader: " + r3(i1) + ".  Our panels (k̃ = " + S.harmonic_mean_panel_size.toFixed(1) + "): " + r3(S.icc_k) + ".", options: { breakLine: true } },
+    { text: "Split-half check on " + S.split_half_sb.n_coffees + " coffees: " + r3(S.split_half_sb.mean) + "." },
+  ], { x: 7.75, y: 5.1, w: 4.8, h: 1.5, fontSize: 15, color: C.text1, valign: "middle", margin: 0, isTextBox: true, paraSpaceAfter: 6 });
+  notesOf(s, `A single grader's score has reliability ${r3(i1)}. Averaging graders raises it along the Spearman-Brown curve. Most of our coffees have two or three graders, harmonic mean ${S.harmonic_mean_panel_size.toFixed(1)}, which gives ${r3(S.icc_k)}. An independent split-half check on the ${S.split_half_sb.n_coffees} coffees with even panels gives ${r3(S.split_half_sb.mean)}, so the ceiling is solid. Adding a fifth or sixth grader would gain little.`);
+}
+
+// ---------------------------------------------------------------- 7a. uncertainty
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Appendix B: Confidence intervals overlap", { placeholder: "title" });
+s.addImage({ path: ROOT + "/figures/model_comparison.png", x: 0.6, y: 1.3, w: 8.2, h: 5.3, altText: "Out-of-sample R-squared with bootstrap 95% intervals for every model, against the panel ceiling" });
+card(s, 9.1, 1.45, 3.6, 5.1, "uncert");
+s.addText([
+  { text: "Bootstrap 95% CIs (B = 2000) for all 15 models.", options: { bullet: true, breakLine: true } },
+  { text: "Every interval overlaps the best model's.", options: { bullet: true, breakLine: true } },
+  { text: "Dashed line: the panel ceiling (" + r3(S.icc_k) + "). The gap to it is far larger than the gap between models.", options: { bullet: true } },
+], { x: 9.35, y: 1.7, w: 3.15, h: 4.7, fontSize: 16, color: C.text1, paraSpaceAfter: 14, valign: "top", margin: 0, isTextBox: true });
+notesOf(s, "This figure adds uncertainty to the previous chart. Each bar has a bootstrap 95 percent interval from resampling coffees. They all overlap, so we cannot claim one learner is truly better. The distance to the dashed ceiling is much bigger than any difference between models: better measurements would help more than a fancier algorithm.");
+
+// ---------------------------------------------------------------- 7a2. feature sets
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "x" });
+s.addText("Appendix C: The full curve beats hand-made features", { placeholder: "title" });
+{
+  const fs3 = [["summary", "Summary (140)"], ["downsampled", "Downsampled (456)"], ["pca", "PCA (60)"]];
+  const ls = [["ridge", "Ridge"], ["svr", "SVR"], ["rf", "Random forest"], ["gbr", "Boosting"]];
+  s.addChart(pres.charts.BAR, fs3.map(([f, fn]) => ({ name: fn, labels: ls.map(([, n]) => n), values: ls.map(([l]) => M.lopo[f + "+" + l] ? +M.lopo[f + "+" + l].r2.toFixed(2) : null) })),
+    Object.assign({}, chartBase, {
+      x: 0.6, y: 1.35, w: 8.2, h: 5.4, barDir: "col", chartColors: [HEX.accent5, HEX.accent1, HEX.accent3], showLegend: true, legendPos: "b",
+      legendFontFace: "+mn-lt", legendFontSize: 12, valAxisMinVal: 0, valAxisMaxVal: 0.5, valAxisLabelFormatCode: "0.0",
+      showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", catAxisLabelFontSize: 13,
+      showTitle: true, title: "LOPO R² by feature set and learner (no PCA + boosting fit)", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: "4A2E21",
+    }));
+  const best = (f) => Math.max(...Object.entries(M.lopo).filter(([k]) => k.startsWith(f + "+")).map(([, v]) => v.r2));
+  stat(s, 9.2, 1.5, 3.5, r3(best("downsampled")), "best with the downsampled sweep (456 points)");
+  stat(s, 9.2, 3.25, 3.5, r3(best("summary")), "best with 140 peak and area summaries", C.accent2);
+  stat(s, 9.2, 5.0, 3.5, r3(best("pca")), "best with per-electrode PCA", C.accent3);
+  notesOf(s, `Here we compare the three representations of the curves. Keeping the downsampled sweep gives the best result, ${r3(best("downsampled"))}, ahead of our hand-made peak summaries at ${r3(best("summary"))} and PCA at ${r3(best("pca"))}. So useful information sits in the shape of the curve that simple peak descriptors miss. Regularization lets us use 456 features with only 167 coffees.`);
+}
+
 
 // move the title placeholder up on the takeaways slide is handled by layout; write
 (async () => {

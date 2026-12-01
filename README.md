@@ -37,7 +37,7 @@ src/
 results/                    JSON results, out-of-fold predictions, log
 figures/                    every figure (PDF for LaTeX, PNG for slides)
 report/                     LaTeX source and compiled final report
-slides/                     20-slide deck, its generator (build_deck.js) and theme helper
+slides/                     23-slide deck following the report outline, its generator (build_deck.js) and theme helper
 docs/
   PROJECT_CONTEXT.md        full write-up of the project: data, methods, every result, files
   proposal/                 proposal (LaTeX + PDF), references, professor Q&A prep
