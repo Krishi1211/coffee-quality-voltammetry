@@ -63,7 +63,7 @@ pres.addSlide = (opts) => {
   const q = at(SECTIONS, slideIdx), label = q.n + ". " + q.title;
   if (q.start === slideIdx) pres.addSection({ title: label });
   const sl = _addSlide(Object.assign({}, opts, { sectionTitle: label }));
-  if (slideIdx > 1) sl.addText(label + "  ·  " + at(PRESENTERS, slideIdx).who, { x: 0.6, y: 6.98, w: 9, h: 0.32, fontSize: 10, color: C.accent4, margin: 0, isTextBox: true });
+  if (slideIdx > 1) sl.addText(label, { x: 0.6, y: 6.98, w: 9, h: 0.32, fontSize: 10, color: C.accent4, margin: 0, isTextBox: true });
   return sl;
 };
 
@@ -94,7 +94,7 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4 },
 });
 
-const notesOf = (s, t) => { const q = at(SECTIONS, slideIdx); s.addNotes("[Section " + q.n + ", " + at(PRESENTERS, slideIdx).who + "] " + t); };
+const notesOf = (s, t) => { const q = at(SECTIONS, slideIdx); s.addNotes("[Section " + q.n + "] " + t); };
 const r3 = (x) => x.toFixed(2);
 const pct = (x) => Math.round(100 * x) + "%";
 
