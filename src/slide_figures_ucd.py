@@ -48,13 +48,11 @@ axs[0].set_ylabel("Current (mA)")
 save(fig, "voltammograms")
 
 # 2. target distribution and grader boxplots
-sens = pd.read_csv("data/sensory_scores.csv"); panel = pd.read_csv("data/panel_means.csv")
+from sensory_analysis import load as load_sensory
+sens = load_sensory(); panel = pd.read_csv("data/panel_means.csv"); ycol = "y"
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.2))
 ax[0].hist(panel.y, bins=25, color=BLUE, edgecolor="white"); ax[0].axvline(7.5, ls="--", c=GOLD, lw=2)
 ax[0].set_xlabel("Panel-mean quality"); ax[0].set_ylabel("Coffees"); ax[0].set_title("Target distribution")
-from sensory_analysis import GRADER_CODES
-sens["grader"] = sens.grader.map(GRADER_CODES)
-sens["score"] = sens[["aroma", "bouquet", "aftertaste", "acidity", "sweetness", "bitterness", "body"]].mean(axis=1); ycol = "score"
 order = sorted(sens.grader.unique())
 bp = ax[1].boxplot([sens[ycol][sens.grader == g] for g in order], tick_labels=order, patch_artist=True, widths=.55)
 for b in bp["boxes"]: b.set(facecolor=LBLUE, edgecolor=BLUE)
